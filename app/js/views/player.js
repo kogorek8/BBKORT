@@ -1,10 +1,10 @@
 // Karta zawodnika jak w grze: OVR, 6 pasków, poziom, odznaki, statystyki z meczów
 import { t } from '../i18n.js';
 import { RULES, SPORTS, SPORT_ICON, STAT_KEYS, SPECIAL_BADGES, levelOf } from '../rules.js';
-import { skillGroups, skillKeys, POSITIONS, ovr, tier, defaultSkills, skillsOf } from '../skills.js';
+import { skillGroups, skillKeys, POSITIONS, ovr, tier, defaultSkills, skillsOf, OVR_WEIGHTS } from '../skills.js';
 import { esc, bind, modal, teamTag } from '../ui.js';
 import { store, act, teamById, profileById, isStaff, isAdmin, playerTotals, playerRecord, badgesOf, specialBadges } from '../state.js';
-import { jersey } from './home.js';
+import { playerCard, openPhotoUpload } from './card.js';
 import { badgeChip, specialChip } from './season.js';
 import { coins, levelBar } from './shop.js';
 
@@ -34,7 +34,7 @@ export function renderPlayer(root, id) {
   const pending = p.skills_status === 'pending' && p.skills_pending && p.skills_pending_sport === sport ? p.skills_pending : null;
   const showPending = !!pending && (viewPending[p.id] ?? !approved);
   const shown = showPending ? pending : approved;
-  const o = ovr(shown, sport);
+  const o = ovr(shown, sport, p.position);
   const color = tm ? tm.color : '#ff7a1a';
   const rec = playerRecord(p.id);
   const tot = playerTotals(p.id);
@@ -47,19 +47,14 @@ export function renderPlayer(root, id) {
 
   root.innerHTML = `
     ${tm ? `<a class="back" href="#/team/${esc(tm.id)}">← ${esc(tm.name)}</a>` : `<a class="back" href="#/teams">← ${t('nav_teams')}</a>`}
-    <div class="pcard f-${esc(p.frame || 'none')} ${showPending ? 'is-pending' : ''} sport-${sport}" style="--c:${esc(color)}">
+    <div class="card-wrap">${playerCard(p, { values: shown, photo: (own || isStaff()) && p.photo_pending ? p.photo_pending : p.photo_url })}</div>
+    ${p.photo_pending && (own || isStaff()) ? `<div class="notice row-between"><span>📷 ${t('photo_waiting')}</span>
+      ${isStaff() ? `<span><button class="btn small primary" data-act="photo-yes">✔ ${t('approve')}</button> <button class="btn small ghost danger" data-act="photo-no">✖</button></span>` : ''}</div>` : ''}
+    ${own ? `<div class="row center-row"><button class="btn primary" data-act="photo">📷 ${p.photo_url || p.photo_pending ? t('photo_change') : t('photo_add')}</button>
+      <button class="btn" data-act="edit-profile">✏️ ${t('edit_profile')}</button></div>` : ''}
+    <div class="pcard ${showPending ? 'is-pending' : ''} sport-${sport}" style="--c:${esc(color)}">
       ${pending ? `<div class="pending-ribbon">⏳ ${t('skills_pending')}</div>` : ''}
-      <div class="pcard-top">
-        <div class="pcard-ovr ${tier(o)}"><b>${o ?? '—'}</b><span>OVR</span></div>
-        <div class="pcard-id">
-          <div class="pcard-pos">${SPORT_ICON[sport]} ${esc(p.position || '—')}${p.number != null ? ` <span>#${p.number}</span>` : ''}</div>
-          <h1>${esc(p.nick)}</h1>
-          <div class="small">${tm ? teamTag(tm) + ' ' + esc(tm.name) : `<span class="muted">${t('free_agent')}</span>`}
-            ${tm && tm.captain_id === p.id ? ` · <span class="badge cap">C</span>` : ''}</div>
-          <div class="small muted">LVL ${lv.lvl} · ${t(lv.title)}${p.height_cm ? ' · ' + p.height_cm + ' cm' : ''}${roles.length ? ' · ' + roles.join(' · ') : ''}</div>
-        </div>
-        ${jersey(p, tm, 58)}
-      </div>
+      <div class="small muted center">LVL ${lv.lvl} · ${t(lv.title)}${tm && tm.captain_id === p.id ? ` · ${t('captain')}` : ''}${roles.length ? ' · ' + roles.join(' · ') : ''}</div>
       ${own ? `<div class="pcard-wallet"><a href="#/shop">${coins(p.coins || 0)} OG Coins ›</a></div>${levelBar(p)}` : ''}
       <div class="pstats four">
         <div><b>${rec.played}</b><span>${t('matches_played')}</span></div>
@@ -76,7 +71,7 @@ export function renderPlayer(root, id) {
       ${p.skills_video ? `<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(p.skills_video)}">🎬 ${t('video')}</a>` : ''}
     </div>
     <div class="row">
-      ${own ? `<button class="btn" data-act="edit-profile">✏️ ${t('edit_profile')}</button><button class="btn ghost" data-act="edit-skills">${t('propose_skills')}</button>
+      ${own ? `<button class="btn ghost" data-act="edit-skills">${t('propose_skills')}</button>
         <a class="btn ghost" href="#/season">🏅 ${t('badges_title')}</a>` : ''}
       ${isStaff() ? `<button class="btn staff primary" data-act="set-skills">🎚️ ${t('set_skills')}</button>` : ''}
       ${isAdmin() ? `<button class="btn staff" data-act="badge">🌟 ${t('grant_badge')}</button>` : ''}
@@ -88,6 +83,9 @@ export function renderPlayer(root, id) {
     'edit-skills': () => openSkillEditor(p, sport, false),
     'set-skills': () => openSkillEditor(p, sport, true),
     'edit-profile': () => openProfileEditor(p, tm),
+    photo: () => openPhotoUpload(p),
+    'photo-yes': () => act('review_photo', { p_player: p.id, p_approve: true }, 'ok_saved'),
+    'photo-no': () => act('review_photo', { p_player: p.id, p_approve: false }, 'ok_saved'),
     badge: () => openBadgeGrant(p),
   });
 }
@@ -97,7 +95,9 @@ export function openSkillEditor(p, sport, asStaff) {
   const vals = { ...defaultSkills(sport), ...(skillsOf(p, sport) || {}), ...(p.skills_pending_sport === sport ? p.skills_pending || {} : {}) };
   modal(`<h3>🎚️ ${asStaff ? t('set_skills') : t('propose_skills')} · ${esc(p.nick)}</h3>
     <p class="small muted">${asStaff ? t('set_skills_hint') : t('skills_editor_hint2')}</p>
-    <div class="ovr-live">OVR <b id="ovrl">${ovr(vals, sport)}</b></div>
+    <details class="rules"><summary>📏 ${t('scale_title')}</summary><ul class="scale">${[1, 2, 3, 4, 5, 6].map((i) => `<li>${t('scale_' + i)}</li>`).join('')}</ul>
+      <p class="small muted">${p.position ? t('ovr_weights', { pos: p.position }) + ' ' + Object.entries((OVR_WEIGHTS[sport] || {})[p.position] || {}).map(([k, w]) => `${t('sk_' + k)} ${w}%`).join(', ') : t('ovr_no_pos')}</p></details>
+    <div class="ovr-live">OVR <b id="ovrl">${ovr(vals, sport, p.position)}</b></div>
     <div class="editor">${skillGroups(sport).map((g) => g.items.map((k) => `<label class="slider"><span>${t('sk_' + k)}</span>
         <input type="range" min="${RULES.MIN_SKILL}" max="${RULES.MAX_SKILL}" value="${vals[k]}" data-k="${k}">
         <b class="${tier(vals[k])}" id="v-${k}">${vals[k]}</b></label>`).join('')).join('')}</div>
@@ -108,7 +108,7 @@ export function openSkillEditor(p, sport, asStaff) {
       vals[r.dataset.k] = Number(r.value);
       const b = m.querySelector('#v-' + r.dataset.k);
       b.textContent = r.value; b.className = tier(Number(r.value));
-      m.querySelector('#ovrl').textContent = ovr(vals, sport);
+      m.querySelector('#ovrl').textContent = ovr(vals, sport, p.position);
     }));
     m.querySelector('#send').onclick = async () => {
       const skills = Object.fromEntries(skillKeys(sport).map((k) => [k, vals[k]]));

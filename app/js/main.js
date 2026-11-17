@@ -1,4 +1,5 @@
 import { initApi, api } from './api/index.js';
+import { CONFIG } from './config.js';
 import { t, getLang, setLang } from './i18n.js';
 import { store, onRender, reload, softReload, myTeam, errText, isStaff, unreadCount } from './state.js';
 import { startGeo } from './geo.js';
@@ -47,11 +48,11 @@ function renderChrome() {
     ['map', '🗺️', t('nav_map')],
     ['games', '🤝', t('nav_games')],
     ['matches', '⚔️', t('nav_matches'), badge],
-    ['table', '📊', t('nav_table')],
-    ...(isStaff() ? [['admin', '🛠️', t('nav_admin'), store.data.profiles.filter((p) => p.skills_status === 'pending').length + store.data.challenges.filter((c) => ['reported', 'review'].includes(c.status)).length + store.data.pending_courts.length + store.data.match_stats.filter((m) => m.status === 'pending').length + store.data.purchases.filter((x) => x.status === 'pending').length]] : []),
+    ['teams', '🛡️', t('nav_teams')],
+    ...(isStaff() ? [['admin', '🛠️', t('nav_admin'), store.data.profiles.filter((p) => p.skills_status === 'pending').length + store.data.challenges.filter((c) => ['reported', 'review'].includes(c.status)).length + store.data.pending_courts.length + store.data.match_stats.filter((m) => m.status === 'pending').length + store.data.purchases.filter((x) => x.status === 'pending').length + store.data.profiles.filter((x) => x.photo_pending).length]] : []),
   ];
   $('nav').innerHTML = items.map(([key, ic, label, n, href]) => {
-    const on = r === key || (key === 'table' && (r === 'team' || r === 'teams')) || (key === 'home' && ['how', 'player', 'spots', 'shop', 'inbox', 'season'].includes(r));
+    const on = r === key || (key === 'teams' && (r === 'team' || r === 'table')) || (key === 'home' && ['how', 'player', 'spots', 'shop', 'inbox', 'season'].includes(r));
     return `<a href="#/${href || key}" class="${on ? 'on' : ''}"><span class="ic">${ic}${n ? `<i class="dot">${n}</i>` : ''}</span><span>${label}</span></a>`;
   }).join('');
 }
@@ -92,7 +93,14 @@ function render() {
   }
 }
 
+function applyTheme() {
+  const q = new URLSearchParams(location.search).get('theme');
+  const th = q || CONFIG.THEME || 'orange';
+  if (th && th !== 'orange') document.documentElement.dataset.color = th;
+}
+
 async function boot() {
+  applyTheme();
   $('lang-btn').onclick = () => { setLang(getLang() === 'pl' ? 'en' : 'pl'); render(); };
   try {
     await initApi();

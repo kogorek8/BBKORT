@@ -80,6 +80,16 @@ function presenceWidget() {
       || `<p class="muted small">${t('w_playing_none')}</p>`}</div>`;
 }
 
+// baza bez ostatniej aktualizacji: admin widzi, co wkleić w Supabase
+export const UPDATE_SQL = "do $$ begin execute (select content from extensions.http_get('https://raw.githubusercontent.com/kogorek8/BBKORT/claude/bbkort-web-app-30zfsx/supabase/aktualizacja-bez-komentarzy.sql')); end $$;";
+export function outdatedBanner() {
+  if (!store.data.schema_outdated) return '';
+  if (!store.me?.is_admin) return `<div class="notice warnbox">🛠️ ${t('db_outdated_user')}</div>`;
+  return `<div class="notice warnbox"><b>🛠️ ${t('db_outdated_title')}</b><p class="small">${t('db_outdated_admin')}</p>
+    <textarea readonly rows="4" id="updsql" onclick="this.select()">${UPDATE_SQL}</textarea>
+    <button class="btn primary small" onclick="var x=document.getElementById('updsql');x.select();try{navigator.clipboard.writeText(x.value)}catch(e){};this.textContent='✓'">${t('copy')}</button></div>`;
+}
+
 // ---------- ZALOGOWANY ----------
 function dashboard(root) {
   const p = store.me;
@@ -100,7 +110,7 @@ function dashboard(root) {
   const stepsDone = steps.filter((s) => s.done).length;
   const staffTodo = isStaff() ? store.data.challenges.filter((c) => ['review', 'reported'].includes(c.status)).length
     + store.data.profiles.filter((x) => x.skills_status === 'pending').length + store.data.match_stats.filter((m) => m.status === 'pending').length
-    + store.data.pending_courts.length + store.data.purchases.filter((x) => x.status === 'pending').length : 0;
+    + store.data.pending_courts.length + store.data.purchases.filter((x) => x.status === 'pending').length + store.data.profiles.filter((x) => x.photo_pending).length : 0;
 
   root.innerHTML = `
     <a class="mecard f-${esc(p.frame || 'none')}" href="#/player/me" style="--c:${esc(tm?.color || '#ff7a1a')}">
@@ -114,6 +124,12 @@ function dashboard(root) {
       <div class="ovr ${tier(o)}">${o ?? '—'}</div>
     </a>
     <div class="walletbar"><a href="#/shop" class="wb-coins">🪙 <b>${p.coins || 0}</b> OG Coins ›</a>${levelBar(p)}</div>
+
+    ${outdatedBanner()}
+    ${stepsDone < steps.length ? `<h3>🚀 ${t('first_steps')} (${stepsDone}/${steps.length})</h3>
+      <div class="steps">${steps.map((s, i) => `<a class="step ${s.done ? 'done' : ''}" href="${s.href}">
+        <span class="step-n">${s.done ? '✓' : i + 1}</span><span>${s.label}</span>${coins('+' + s.c)}</a>`).join('')}</div>` : ''}
+
 
     ${dropBlock(false)}
 
@@ -136,10 +152,6 @@ function dashboard(root) {
     ${postsBlock()}
 
     ${!tm ? `<div class="teambox empty"><p>${t('no_team_yet')}</p><div class="row"><a class="btn primary" href="#/teams">${t('find_or_create_team')}</a></div></div>` : ''}
-    ${stepsDone < steps.length ? `<h3>🚀 ${t('first_steps')} (${stepsDone}/${steps.length})</h3>
-      <div class="steps">${steps.map((s, i) => `<a class="step ${s.done ? 'done' : ''}" href="${s.href}">
-        <span class="step-n">${s.done ? '✓' : i + 1}</span><span>${s.label}</span>${coins('+' + s.c)}</a>`).join('')}</div>` : ''}
-
     <div class="tiles">
       <a class="tile" href="#/shop"><span>🎁</span>${t('tile_rewards')}</a>
       <a class="tile" href="#/season"><span>🏅</span>${t('tile_season')}</a>

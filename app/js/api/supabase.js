@@ -5,6 +5,7 @@ export async function create(cfg) {
   const sb = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
   let session = (await sb.auth.getSession()).data.session;
   let changeCb = null;
+  const missing = new Set();   // tabele, których nie ma w bazie (baza przed aktualizacją)
   sb.auth.onAuthStateChange((_e, s) => { session = s; changeCb && changeCb(); });
 
   // pobiera całą tabelę partiami po 1000 wierszy (limit Supabase); mod = dodatkowy filtr
@@ -14,7 +15,7 @@ export async function create(cfg) {
       let q = sb.from(table).select('*');
       if (mod) q = mod(q);
       const { data, error } = await q.range(from, from + 999);
-      if (error) { if (optional) return out; throw new Error(error.message); }
+      if (error) { if (optional) { missing.add(table); return out; } throw new Error(error.message); }
       out.push(...data);
       if (data.length < 1000) return out;
     }
@@ -42,6 +43,7 @@ export async function create(cfg) {
       ]);
       const d = { teams, profiles, courts, challenges, challenge_players, court_history, court_presence, notifications };
       names.forEach((n, i) => (d[n] = opt[i]));
+      d.schema_outdated = missing.size > 0 || (profiles[0] && !('photo_pending' in profiles[0]));
       return d;
     },
     async me(data) {
@@ -67,6 +69,13 @@ export async function create(cfg) {
       if (error) throw new Error(error.message);
     },
     async signOut() { await sb.auth.signOut(); },
+    // zdjęcie do karty → magazyn Supabase (folder gracza); zwraca publiczny adres
+    async uploadPhoto({ blob }, uid) {
+      const path = `${uid}/card-${Date.now()}.jpg`;
+      const { error } = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+      if (error) throw new Error(/bucket|not found/i.test(error.message) ? 'err_db_outdated' : error.message);
+      return sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    },
     onChange(cb) {
       changeCb = cb;
       sb.channel('bbkort-all')

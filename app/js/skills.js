@@ -21,16 +21,48 @@ export function defaultSkills(sport) {
 // zatwierdzone skille zawodnika dla danego sportu
 export const skillsOf = (p, sport) => (p && p.skills && p.skills[sport || p.sport]) || null;
 
-// OVR: trzy najmocniejsze strony liczą się bardziej (jak w grach)
-export function ovr(values, sport) {
+// OVR jak w grach: średnia WAŻONA – każda pozycja ceni inne umiejętności.
+// (rozgrywający: rozgrywanie i rzut; środkowy: gra pod koszem, zbiórki, obrona itd.)
+export const OVR_WEIGHTS = {
+  basketball: {
+    PG: { playmaking: 26, shooting: 22, athleticism: 18, defense: 15, inside: 12, rebounding: 7 },
+    SG: { shooting: 28, athleticism: 18, playmaking: 16, defense: 16, inside: 14, rebounding: 8 },
+    SF: { shooting: 20, inside: 18, defense: 18, athleticism: 18, playmaking: 13, rebounding: 13 },
+    PF: { inside: 22, rebounding: 22, defense: 20, athleticism: 16, shooting: 12, playmaking: 8 },
+    C: { inside: 25, rebounding: 25, defense: 22, athleticism: 14, shooting: 7, playmaking: 7 },
+  },
+  football: {
+    GK: { defending: 40, physical: 30, passing: 15, pace: 10, dribbling: 3, shot: 2 },
+    DEF: { defending: 35, physical: 25, pace: 15, passing: 15, dribbling: 5, shot: 5 },
+    MID: { passing: 30, dribbling: 20, pace: 15, defending: 15, shot: 10, physical: 10 },
+    FWD: { shot: 30, pace: 22, dribbling: 20, physical: 13, passing: 10, defending: 5 },
+  },
+};
+
+export function ovr(values, sport, position) {
   if (!values) return null;
   const keys = sport ? skillKeys(sport) : Object.keys(values);
-  const v = keys.map((k) => Number(values[k])).filter((x) => !isNaN(x)).sort((a, b) => b - a);
-  if (!v.length) return null;
-  return Math.round(0.6 * avg(v.slice(0, 3)) + 0.4 * avg(v));
+  const w = (sport && OVR_WEIGHTS[sport] && OVR_WEIGHTS[sport][position]) || null;   // bez pozycji: wszystko równo
+  let sum = 0, wsum = 0;
+  for (const k of keys) {
+    const v = Number(values[k]);
+    if (isNaN(v)) continue;
+    const ww = w ? (w[k] || 0) : 1;
+    sum += v * ww; wsum += ww;
+  }
+  return wsum ? Math.round(sum / wsum) : null;
 }
 
-export const playerOvr = (p, sport) => ovr(skillsOf(p, sport), sport || p?.sport);
+// rodzaj karty kolekcjonerskiej wg OVR
+export function cardTier(o) {
+  if (o == null) return 'base';
+  if (o >= 90) return 'legend';
+  if (o >= 80) return 'gold';
+  if (o >= 70) return 'silver';
+  return 'bronze';
+}
+
+export const playerOvr = (p, sport) => ovr(skillsOf(p, sport), sport || p?.sport, p?.position);
 
 export function groupAvg(values, group) {
   if (!values) return null;

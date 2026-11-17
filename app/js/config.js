@@ -20,6 +20,10 @@ export const CONFIG = {
   MAPBOX_TOKEN: '',
   MAPTILER_KEY: '',
 
+  // Kolorystyka aplikacji: 'orange' (domyślna) | 'gold' | 'blue' | 'green' | 'red' | 'purple'
+  // Podgląd bez zmiany pliku: dopisz do adresu ?theme=gold
+  THEME: 'orange',
+
   // Start mapy, zanim telefon poda lokalizację (Rzeszów)
   DEFAULT_CENTER: [50.0375, 22.0047],
   DEFAULT_ZOOM: 13,

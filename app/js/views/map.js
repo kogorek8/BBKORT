@@ -75,11 +75,11 @@ export function initMap() {
 
   const ctr = document.getElementById('map-controls');
   ctr.innerHTML = `
-    <button class="fab" data-act="layer" title="${t('map_layer')}">🛰️</button>
-    <button class="fab" data-act="zones" title="${t('map_zones')}">🚩</button>
-    <button class="fab" data-act="locate" title="${t('map_locate')}">📍</button>
-    <button class="fab" data-act="search" title="${t('map_search')}">🔍</button>
-    <button class="fab add" data-act="add" title="${t('add_court')}">＋</button>
+    <button class="fab" data-act="layer"><span>🛰️</span><i>${t('fab_layer')}</i></button>
+    <button class="fab" data-act="zones"><span>🚩</span><i>${t('fab_zones')}</i></button>
+    <button class="fab" data-act="locate"><span>📍</span><i>${t('fab_me')}</i></button>
+    <button class="fab" data-act="search"><span>🔍</span><i>${t('fab_search')}</i></button>
+    <button class="fab add" data-act="add"><span>＋</span><i>${t('fab_add')}</i></button>
     <div class="map-status" id="map-status"></div>`;
   bind(ctr, {
     layer: () => {

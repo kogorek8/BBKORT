@@ -5,7 +5,7 @@ import { store, act } from '../state.js';
 
 const ICON = { presence: '📍', support_needed: '✋', review_needed: '🧑‍⚖️', challenged: '⚔️', challenge_approved: '✅', claim_approved: '👑', action_rejected: '✖️',
   result: '🏁', stats_approved: '📊', stats_rejected: '📊', skills_updated: '🃏', badge: '🏅', team_invite: '📩', team_request: '📥', game_joined: '🤝',
-  drop_new: '🎁', drop_claimed: '🎁', purchase: '🛒', purchase_done: '📦', purchase_cancelled: '↩️', referral: '📣' };
+  drop_new: '🎁', drop_claimed: '🎁', photo_review: '📷', photo_approved: '📷', photo_rejected: '📷', purchase: '🛒', purchase_done: '📦', purchase_cancelled: '↩️', referral: '📣' };
 
 export function notifText(n) {
   const d = { ...(n.data || {}) };

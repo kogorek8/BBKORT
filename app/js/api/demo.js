@@ -5,7 +5,7 @@
 import { RULES, OPEN_STATUSES, SPORTS, REVIEW_AREAS, OG_MIN_TOTAL, OG_MIN, distM, H, M } from '../rules.js';
 import { skillKeys } from '../skills.js';
 
-const KEY = 'bbkort_demo_v5';
+const KEY = 'bbkort_demo_v6';
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const err = (code) => new Error(code);
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -37,7 +37,7 @@ function seed() {
     skills: base ? { [sport]: genSkills(sport, 7919 * ++n + number, base) } : {},
     skills_pending: null, skills_pending_sport: null, skills_video: null,
     skills_status: base ? 'approved' : 'none', skills_note: null, skills_submitted_at: null,
-    ghost_count: 0, coins: 0, xp: 0, checkins: 0, frame: null, owned: [], invited_by: null, created_at: iso(now - 20 * day + n * H), ...extra,
+    ghost_count: 0, coins: 0, xp: 0, checkins: 0, frame: null, owned: [], invited_by: null, photo_url: null, photo_pending: null, created_at: iso(now - 20 * day + n * H), ...extra,
   });
   const profiles = [
     P('admin', 'Admin (Ty)', null, 'basketball', null, null, null, 0, { is_admin: true }),
@@ -200,7 +200,7 @@ function seed() {
   ];
 
   return {
-    version: 5, time_offset: 0, fake_gps: true, current_user: 'admin',
+    version: 6, time_offset: 0, fake_gps: true, current_user: 'admin',
     coin_ledger, court_presence, challenge_backers, match_stats, player_badges, posts, shop_items, purchases, drops, drop_codes, notifications,
     teams, profiles, courts, challenges, challenge_players, court_history, court_ratings,
     court_reviews, team_requests, games, game_players, court_issues,
@@ -210,7 +210,7 @@ function seed() {
 export function create() {
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
-  if (!S || S.version !== 5) S = seed();
+  if (!S || S.version !== 6) S = seed();
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ignore */ } };
   const now = () => Date.now() + S.time_offset;
@@ -787,6 +787,21 @@ export function create() {
       coin(r.id, 30, 'referral', 'ref:' + p.id); coin(p.id, 10, 'referred', 'referred');
       notify(r.id, 'referral', { nick: p.nick }, 'shop');
     },
+    // ---- zdjęcie do karty (akceptuje admin)
+    set_photo({ p_url }) {
+      const p = me();
+      if (!p_url) { p.photo_url = null; p.photo_pending = null; return; }
+      if (p.is_admin || p.is_moderator) { p.photo_url = p_url; p.photo_pending = null; }
+      else { p.photo_pending = p_url; notifyStaff('photo_review', { nick: p.nick }, 'admin'); }
+    },
+    review_photo({ p_player, p_approve }) {
+      staff();
+      const x = S.profiles.find((q) => q.id === p_player);
+      if (!x) return;
+      if (p_approve && x.photo_pending) x.photo_url = x.photo_pending;
+      x.photo_pending = null;
+      notify(p_player, p_approve ? 'photo_approved' : 'photo_rejected', {}, 'player/me');
+    },
     // ---- admin
     admin_set_moderator({ p_player, p_on }) {
       admin();
@@ -836,6 +851,7 @@ export function create() {
     },
     onChange(cb) { changeCb = cb; },
     async signOut() {},
+    async uploadPhoto({ dataUrl }) { return dataUrl; },   // demo: zdjęcie zostaje w przeglądarce
     // --- narzędzia demo
     demo: {
       users: () => S.profiles.map((p) => ({

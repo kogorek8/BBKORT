@@ -35,7 +35,18 @@ export function softReload() {
 }
 
 export function errText(e) {
-  const m = (e && e.message) || String(e);
+  let m = (e && e.message) || String(e);
+  // techniczne komunikaty bazy → zrozumiałe
+  if (/Could not find the function|PGRST202|schema cache|does not exist/i.test(m)) m = 'err_db_outdated';
+  else if (/teams_name_check/.test(m)) m = 'err_team_name';
+  else if (/teams_tag_check/.test(m)) m = 'err_team_tag';
+  else if (/duplicate key.*teams/.test(m)) m = 'err_team_exists';
+  else if (/profiles_nick_check/.test(m)) m = 'err_nick';
+  else if (/Invalid login credentials/i.test(m)) m = 'err_login';
+  else if (/already registered/i.test(m)) m = 'err_registered';
+  else if (/Password should be/i.test(m)) m = 'err_password';
+  else if (/rate limit|too many/i.test(m)) m = 'err_rate';
+  else if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'err_network';
   const code = (m.match(/err_[a-z_]+/) || [])[0];
   return code && has(code) ? t(code) : `${t('err_generic')}: ${m}`;
 }

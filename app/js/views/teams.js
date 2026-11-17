@@ -56,7 +56,10 @@ export function renderTeams(root) {
   root.innerHTML = `
     <div class="page-head"><h1>${t('nav_teams')}</h1>
       ${store.me && !mine ? `<button class="btn primary" data-act="create">+ ${t('create_team')}</button>` : ''}
-      ${mine ? `<a class="btn" href="#/team/${esc(mine.id)}">${t('my_team')}: ${teamTag(mine)}</a>` : ''}</div>
+      ${mine ? `<a class="btn" href="#/team/${esc(mine.id)}">${t('my_team')}: ${teamTag(mine)}</a>` : ''}
+      ${!store.me ? `<a class="btn primary" href="#/login/register">+ ${t('create_team')}</a>` : ''}</div>
+    <a class="notice" href="#/table">📊 ${t('see_table')} ›</a>
+    ${store.me && !mine ? `<p class="small muted">${t('teams_how')}</p>` : ''}
     <div class="toolbar">
       <input type="search" id="tq" placeholder="${t('search_team')}" value="${esc(query)}">
       <div class="seg">${['rank', 'rating', 'az'].map((m) => `<button data-act="sort" data-m="${m}" class="${sortMode === m ? 'on' : ''}">${t('sort_' + m)}</button>`).join('')}</div>
@@ -84,13 +87,21 @@ function openCreateTeam() {
     <div class="seg wide" id="sp">${SPORTS.map((s, i) => `<button data-s="${s}" class="${(store.me?.sport || 'basketball') === s ? 'on' : ''}">${SPORT_ICON[s]} ${t('sport_' + s)}</button>`).join('')}</div>
     <div class="label">${t('team_color')}</div>
     <div class="colors">${COLORS.map((c, i) => `<button class="sw ${i === 0 ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
-    <div class="row end"><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary" id="ok">${t('create')}</button></div>`,
+    <div id="terr" class="form-err"></div>
+    <div class="row end"><button class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary" id="ok">${t('create_team_go')}</button></div>
+    <p class="small muted">${t('create_team_note')}</p>`,
   (m, close) => {
     let color = COLORS[0];
     let sport = store.me?.sport || 'basketball';
     m.querySelectorAll('#sp button').forEach((b) => (b.onclick = () => { m.querySelectorAll('#sp button').forEach((x) => x.classList.toggle('on', x === b)); sport = b.dataset.s; }));
     m.querySelectorAll('.sw').forEach((b) => (b.onclick = () => { m.querySelectorAll('.sw').forEach((x) => x.classList.remove('on')); b.classList.add('on'); color = b.dataset.c; }));
+    m.querySelectorAll('#tn, #tt').forEach((i) => (i.oninput = () => (m.querySelector('#terr').textContent = '')));
     m.querySelector('#ok').onclick = async () => {
+      const nm = m.querySelector('#tn').value.trim(), tg = m.querySelector('#tt').value.trim();
+      const msg = m.querySelector('#terr');
+      if (nm.length < 3) { msg.textContent = t('err_team_name'); m.querySelector('#tn').focus(); return; }
+      if (tg.length < 2 || tg.length > 4) { msg.textContent = t('err_team_tag'); m.querySelector('#tt').focus(); return; }
+      msg.textContent = '';
       const id = await act('create_team', { p_name: m.querySelector('#tn').value, p_tag: m.querySelector('#tt').value, p_color: color, p_sport: sport }, 'ok_team_created');
       if (id) { close(); location.hash = '#/team/' + id; }
     };

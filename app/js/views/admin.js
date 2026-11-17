@@ -12,6 +12,7 @@ import { SPORT_ICON } from '../rules.js';
 import { toast } from '../ui.js';
 import { skillBars } from './player.js';
 import { challengeCard, challengeHandlers } from './matches.js';
+import { outdatedBanner } from './home.js';
 
 let tab = 'results', q = '', importing = false;
 
@@ -94,18 +95,30 @@ function resultsTab() {
     ${noRef.length ? `<div class="matches">${noRef.map((c) => challengeCard(c)).join('')}</div>` : `<p class="muted small">${t('none')}</p>`}`;
 }
 
+function photoQueue() {
+  const q = store.data.profiles.filter((p) => p.photo_pending);
+  if (!q.length) return '';
+  return `<h3>📷 ${t('photos_to_approve')} (${q.length})</h3>${q.map((p) => `<div class="review"><div class="row-between"><a href="#/player/${esc(p.id)}"><b>${esc(p.nick)}</b></a>
+    <span><button class="btn small primary" data-act="ph-yes" data-id="${esc(p.id)}">✔ ${t('approve')}</button> <button class="btn small ghost danger" data-act="ph-no" data-id="${esc(p.id)}">✖ ${t('reject')}</button></span></div>
+    <img class="ph-thumb" src="${esc(p.photo_pending)}" alt=""></div>`).join('')}`;
+}
+
 function skillsTab() {
   const queue = store.data.profiles.filter((p) => p.skills_status === 'pending')
     .sort((a, b) => T(a.skills_submitted_at) - T(b.skills_submitted_at));
-  if (!queue.length) return `<p class="muted small">${t('queue_empty')}</p>`;
-  return queue.map((p) => {
+  const noSkills = store.data.profiles.filter((p) => !(p.skills && p.skills[p.sport]) && p.skills_status !== 'pending').slice(0, 20);
+  const head = `${photoQueue()}<p class="small muted">${t('skills_tab_hint')}</p>
+    ${noSkills.length ? `<h3>🎚️ ${t('players_no_skills')} (${noSkills.length})</h3><div class="ulist">${noSkills.map((p) => `<a class="uitem" href="#/player/${esc(p.id)}"><b>${esc(p.nick)}</b> <span class="small muted">${esc(p.position || '')} ›</span></a>`).join('')}</div>` : ''}
+    <h3>⏳ ${t('skills_queue')} (${queue.length})</h3>`;
+  if (!queue.length) return head + `<p class="muted small">${t('queue_empty')}</p>`;
+  return head + queue.map((p) => {
     const tm = teamById(p.team_id);
     const sport = p.skills_pending_sport || p.sport;
     const old = skillsOf(p, sport);
     return `<div class="review">
       <div class="review-head">
         <a href="#/player/${esc(p.id)}"><b>${esc(p.nick)}</b></a> ${teamTag(tm)} <span class="muted small">${t('sport_' + sport)} · ${esc(p.position || '')} · ${fmtDate(p.skills_submitted_at)}</span>
-        <div class="review-ovr"><span class="ovr ${tier(ovr(old, sport))}">${ovr(old, sport) ?? '—'}</span> → <span class="ovr ${tier(ovr(p.skills_pending, sport))}">${ovr(p.skills_pending, sport)}</span></div>
+        <div class="review-ovr"><span class="ovr ${tier(ovr(old, sport, p.position))}">${ovr(old, sport, p.position) ?? '—'}</span> → <span class="ovr ${tier(ovr(p.skills_pending, sport, p.position))}">${ovr(p.skills_pending, sport, p.position)}</span></div>
       </div>
       <div class="small">${t('last_results')}: ${recentLine(p)} ${p.ghost_count ? ` · 👻 ×${p.ghost_count}` : ''}</div>
       ${p.skills_video ? `<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(p.skills_video)}">🎬 ${t('video')}</a>` : `<span class="small muted">${t('no_video')}</span>`}
@@ -208,6 +221,7 @@ export function renderAdmin(root) {
   const body = { results: resultsTab, skills: skillsTab, courts: courtsTab, game: gameTab, mods: modsTab, demo: demoTab }[tab]();
 
   root.innerHTML = `
+    ${outdatedBanner()}
     <div class="page-head"><h1>🛠️ ${t('nav_admin')}</h1><span class="muted small">${isAdmin() ? 'Admin' : t('moderator')}</span></div>
     <div class="seg wide tabs">${tabs.map(([k, l]) => `<button data-act="tab" data-v="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${body}`;
@@ -240,6 +254,8 @@ export function renderAdmin(root) {
     'post-del': async (d) => { if (await confirmBox(t('delete_q'))) act('delete_post', { p_id: d.id }, 'ok_saved'); },
     'item-add': () => act('save_shop_item', { p_id: null, p_data: { kind: 'reward', title: v('#it-title'), descr: v('#it-descr'), cost: parseInt(v('#it-cost'), 10), stock: v('#it-stock'), sponsor: v('#it-sponsor'), image_url: v('#it-img'), active: true } }, 'ok_saved'),
     'item-toggle': (d) => { const it = store.data.shop_items.find((i) => i.id === d.id); return act('save_shop_item', { p_id: it.id, p_data: { ...it, stock: it.stock ?? '', active: !it.active } }, 'ok_saved'); },
+    'ph-yes': (d) => act('review_photo', { p_player: d.id, p_approve: true }, 'ok_saved'),
+    'ph-no': (d) => act('review_photo', { p_player: d.id, p_approve: false }, 'ok_saved'),
     'court-yes': (d) => act('review_court', { p_court: d.id, p_approve: true }, 'ok_saved'),
     'court-no': (d) => act('review_court', { p_court: d.id, p_approve: false }, 'ok_saved'),
     'issue-ok': (d) => act('resolve_issue', { p_id: Number(d.id) || d.id }, 'ok_saved'),
