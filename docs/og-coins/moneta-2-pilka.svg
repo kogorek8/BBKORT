@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="m1b" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb070"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#b04a00"/></radialGradient></defs>
+      <circle cx="50" cy="50" r="47" fill="url(#m1b)" stroke="#5a2600" stroke-width="2.5"/>
+      <g fill="none" stroke="#3a1a00" stroke-width="2.6"><path d="M3 50h94M50 3v94"/><path d="M18 14c14 14 14 58 0 72M82 14c-14 14-14 58 0 72"/></g>
+      <circle cx="50" cy="50" r="22" fill="#0d0f14" stroke="#ffd23f" stroke-width="2.5"/>
+      <text x="50" y="58.5" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="22" font-style="italic" fill="#ffd23f" letter-spacing="-.5">OG</text></svg>

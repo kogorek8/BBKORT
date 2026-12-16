@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="m5s" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d69a00"/></radialGradient>
+        <path id="m5c" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0"/></defs>
+      <circle cx="50" cy="50" r="48" fill="#0d0f14"/><circle cx="50" cy="50" r="45" fill="url(#m5s)"/>
+      <circle cx="50" cy="50" r="27" fill="#0d0f14"/>
+      <text font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="9" fill="#0d0f14"><textPath href="#m5c" startOffset="0" textLength="216" lengthAdjust="spacing">OG SPOT • COINS • OG SPOT • COINS •</textPath></text>
+      <text x="50" y="59" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="24" font-style="italic" fill="#ffd23f" letter-spacing="-.5">OG</text></svg>

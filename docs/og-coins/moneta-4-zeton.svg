@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="m3h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#d99e00"/></linearGradient></defs>
+      <path d="M50 2 L92 26 V74 L50 98 L8 74 V26 Z" fill="#7a5200"/><path d="M50 8 L87 29 V71 L50 92 L13 71 V29 Z" fill="url(#m3h)"/>
+      <g fill="none" stroke="#a36f00" stroke-width="2.2"><path d="M30 29 V48 H70 V29"/><path d="M22 29 C22 62 78 62 78 29"/></g>
+      <text x="50" y="80" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="25" font-style="italic" fill="#0d0f14" letter-spacing="-.5">OG</text></svg>
