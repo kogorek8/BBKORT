@@ -2,7 +2,7 @@
 
 Stan na 16 grudnia 2026. Dokument dla dwóch osób: Ty (teren, testy boisk, twarz projektu) i Twoja partnerka (social media i marketing).
 
-Czytaj po kolei. Każda część kończy się tym, co macie zrobić.
+Czytaj po kolei. Części 1–8: stan, start, konkurencja, wyróżniki, social media, etapy, potrzeby, pytania. Część 9: codzienne użycie. Część 10: zarabianie.
 
 ---
 
@@ -273,6 +273,102 @@ Odpowiedz krótko, w punktach. Tam, gdzie nie wiesz, napisz „nie wiem” – t
 14. Co uznasz za sukces po 12 miesiącach: liczba użytkowników, przychód, liczba miast?
 15. Czy szukacie inwestora lub grantu, czy chcecie rosnąć z własnych środków?
 
+**Zarabianie** (pytania 16–18 w części 10)
+
+---
+
+## Część 9. Codzienne użycie: żeby drużyny nie mogły się bez nas obejść
+
+### Z kim naprawdę konkurujemy
+Nie z innymi aplikacjami sportowymi, tylko z **grupą na WhatsAppie lub Messengerze**. Tam dziś drużyny ustalają, kto przychodzi, gdzie grają i kto ile płaci. Aplikacje do zarządzania drużynami (Spond, Heja, TeamSnap) wygrywają właśnie tymi trzema rzeczami: kalendarzem, potwierdzaniem obecności i zbieraniem pieniędzy.
+
+Żeby kapitan przeniósł drużynę do nas, musimy robić te trzy rzeczy wygodniej niż grupa na komunikatorze, a do tego dawać coś, czego komunikator nie da: tabelę, kartę zawodnika, wynik i teren.
+
+### Funkcje do dobudowania (w kolejności)
+| # | Funkcja | Jak działa | Dlaczego codziennie |
+|---|---|---|---|
+| 1 | **Kalendarz drużyny i obecność** | Trening lub mecz w kalendarzu, każdy stuka „Jestem / Nie ma mnie / Nie wiem”, przypomnienie 3 h przed | To pierwsze, co kapitan sprawdza każdego dnia |
+| 2 | **„Brakuje nam ludzi”** | Gdy na wieczór zapisze się za mało osób, kapitan jednym przyciskiem wysyła zaproszenie do wolnych graczy w promieniu 2 km | Rozwiązuje najczęstszy problem amatorów: brak składu. Żaden komunikator tego nie zrobi |
+| 3 | **Licznik wyniku na żywo** | Podczas meczu jedna osoba liczy punkty na telefonie; po meczu wynik i statystyki same idą do akceptacji | Koniec z przepisywaniem wyniku. Statystyki zbierają się same |
+| 4 | **Kasa drużyny** | Składka na halę, koszulki, wpisowe; aplikacja pokazuje, kto zapłacił | Zimą drużyny wynajmują hale i dzielą koszty. To realny ból |
+| 5 | **Gry cykliczne** | „Co wtorek 18:00 na Bulwarach” zakłada się raz | Nawyk tygodniowy |
+| 6 | **Giełda zawodników** | „Szukam drużyny” i „Szukamy rozgrywającego” | Nowi gracze trafiają od razu do drużyn |
+| 7 | **Grafika po meczu** | Wynik, MVP i karty zawodników jako gotowa grafika do relacji | Każdy mecz to darmowa reklama |
+| 8 | **Hale na zimę** | Hale sportowe na mapie jako miejsca płatne, z rezerwacją u zarządcy | W Polsce boiska pod chmurką są puste od listopada do marca. Bez hal aplikacja umiera na zimę |
+| 9 | **Powiadomienia na telefon** | Wyzwanie, gra, brakujący skład, wynik | Warunek działania punktów 1–5 |
+
+**Zaczynamy od 1, 2 i 3.** Razem dają kapitanowi powód, żeby codziennie otwierać aplikację zamiast grupy na komunikatorze.
+
+---
+
+## Część 10. Zarabianie
+
+### Zasada nadrzędna: nie sprzedajemy zwycięstwa
+W amatorskiej rywalizacji wszystko stoi na zaufaniu. Jeśli bogatsza drużyna może kupić przewagę, tabela traci sens, a gracze odchodzą. Przykład z Pokémon GO: w 2023 roku podniesiono cenę zdalnych przepustek do rajdów prawie dwukrotnie i dodano dzienny limit. Gracze ostro zaprotestowali, a niezależne szacunki pokazały spadek przychodów w kolejnym miesiącu (sama firma tym szacunkom zaprzeczyła).
+
+Sprzedajemy więc: **wygląd, wygodę, organizację, wydarzenia i usługi dla instytucji**. Nigdy punktów w tabeli ani wygranej.
+
+### Kiedy co włączamy
+Pieniądze od graczy mają sens dopiero przy dużej liczbie aktywnych drużyn. Na początku zarabiają partnerzy.
+
+| Etap | Źródło | Kto płaci | Uwagi |
+|---|---|---|---|
+| **0–1 (start, Rzeszów)** | Partner sezonu | Firma | Logo na Starcie, nazwa ligi, nagrody. Główne źródło w 1. roku |
+| | Sponsorowane dropy i nagrody | Firma | Sprzęt w zamian za widoczność |
+| | Granty | Fundacje, programy publiczne | Zgodnie ze starym biznesplanem; tylko na działania dopuszczone umową |
+| **1–2 (pierwsze miasta)** | Wygląd karty i drukowana karta kolekcjonerska | Gracz | Fizyczna karta z kodem QR, np. po dniu testów. Realny produkt, łatwy do sprzedania |
+| | Drużyna Pro (abonament) | Drużyna | Kalendarz zaawansowany, statystyki sezonu, automatyczne grafiki, strona drużyny. Sprawdzić cenę testem, np. 19–29 zł miesięcznie na drużynę |
+| | Wpisowe na turnieje i finały | Drużyna | Płatne wydarzenia na żywo |
+| | Prowizja od kasy drużyny | Drużyna | Model Spond: aplikacja darmowa, niewielka opłata od wpłat |
+| | Ułatwienia (np. rewanż – niżej) | Drużyna | Z limitami, żeby nie stały się kupowaniem wygranej |
+| **2+ (skala)** | Program OG SPOT dla gmin | Samorząd, MOSiR | Audyt boiska, raport o użytkowaniu, lista usterek |
+| | Rezerwacje hal | Gracz lub hala | Model Playtomic: opłata serwisowa od rezerwacji |
+| | Sponsoring lig miejskich | Firma | Gdy jest kilka miast |
+| | Sklep (koszulki, piłki, naklejki) | Gracz | Merch z marką OG SPOT |
+
+### Przykład rachunku na 1. rok (tylko ilustracja)
+Załóżmy Rzeszów: 30 drużyn, 300 graczy.
+- 20% drużyn kupuje Drużynę Pro po 25 zł: 6 × 25 = **150 zł miesięcznie**.
+- Dzień testów z drukiem 50 kart po 20 zł: **1000 zł jednorazowo**.
+
+Pieniądze od graczy w pierwszym roku są więc symboliczne. Utrzymują projekt partnerzy i usługi dla instytucji. Przychody od graczy rosną dopiero razem z liczbą miast.
+
+### Rewanż za opłatą – analiza Twojego pomysłu
+**Pomysł:** drużyna, która przegrała boisko, może w ciągu 24 h zgłosić rewanż za opłatą.
+
+**Plusy**
+- Drama i gotowe treści („Rewanż o Bulwary!”).
+- Przegrani nie odchodzą, tylko wracają do gry.
+- Naturalne miejsce na zakup.
+
+**Ryzyka**
+- Bogata drużyna może wyzywać w kółko i męczyć króla. To kupowanie przewagi.
+- Opłata w prawdziwych pieniądzach dla zwycięzcy zbliża się do przepisów o grach hazardowych.
+
+**Propozycja zasad**
+1. Rewanż zgłaszany do 24 h od zatwierdzenia wyniku, mecz w ciągu 7 dni.
+2. **Jeden rewanż na parę drużyn na boisko w sezonie.**
+3. Król musi przyjąć rewanż, ale w tym czasie inni nie mogą go wyzwać.
+4. Jeśli król obroni się w rewanżu, dostaje **72 h ochrony** zamiast 24. To nagroda za ryzyko i przeciwwaga dla płacącego.
+5. **Na start rewanż kosztuje OG Coins**, zebrane przez całą drużynę (wspólna kasa monet drużyny). Tak każdy zawodnik dokłada się graniem.
+6. **Wersję płatną** (np. 9,99 zł) rozważamy dopiero po sezonie. Wtedy: ta sama cena dla wszystkich, ten sam limit, a z opłat nie wypłacamy pieniędzy zwycięzcom.
+
+**Jak to sprawdzić w teście zamkniętym:**
+- Okno zgłoszenia: porównać 12 h, 24 h i 48 h. Sprawdzić, przy którym oknie realne drużyny zdążają się zebrać i ile rewanżów faktycznie się odbywa.
+- Mierzyć: liczbę rewanżów, skargi królów, czy przegrani zostają aktywni po porażce.
+
+### Płatności – co trzeba załatwić
+- **Forma prawna:** do sprzedaży potrzebna jest działalność, firma albo stowarzyszenie z działalnością gospodarczą.
+- **Operator płatności:** Stripe albo Przelewy24 (BLIK, karty).
+- **Sklepy z aplikacjami:** w aplikacji na iPhone'a cyfrowe dodatki (monety, ramki) trzeba sprzedawać przez Apple, który pobiera prowizję. Na stronie internetowej tego ograniczenia nie ma. Rzeczy fizyczne i wydarzenia można sprzedawać własnymi płatnościami.
+- **Niepełnoletni:** zakupy tylko za zgodą rodzica albo od 18 lat.
+- **Prawo konsumenckie i VAT:** do sprawdzenia z księgową i prawnikiem przed włączeniem płatności.
+
+### Pytania do biznesplanu (dopisane do części 8)
+16. Czy macie działalność, firmę lub stowarzyszenie, które może sprzedawać?
+17. Czy sprzedaż drukowanych kart, koszulek i wpisowego na turnieje pasuje do Waszego wizerunku?
+18. Czy jesteście gotowi na płatne funkcje w aplikacji w 2. roku?
+
 ---
 
 ## Źródła
@@ -295,4 +391,12 @@ Odpowiedz krótko, w punktach. Tam, gdzie nie wiesz, napisz „nie wiem” – t
 - [Turf – Wikipedia](https://en.wikipedia.org/wiki/Turf_(video_game))
 - [Turf – wiki gry](https://wiki.turfgame.com/en/wiki/Turf)
 - [Playtomic – Fast Company](https://fastcompany.com/91526714/playtomic-padel-app-dating)
+- [Spond – aplikacje drużynowe darmowe i płatne](https://www.spond.com/en-us/news-and-blog/free-vs-paid-sports-team-apps/)
+- [Porównanie darmowych planów aplikacji klubowych – Hackceleration](https://hackceleration.com/labs/free/sports-club-management-software)
+- [TeamSnap – ceny, G2](https://www.g2.com/products/teamsnap/pricing)
+- [Pokémon GO – zmiana cen przepustek, TechCrunch](https://techcrunch.com/2023/03/30/pokemon-go-will-raise-the-price-of-remote-raid-passes)
+- [Pokémon GO – spadek przychodów, VGC](https://videogameschronicle.com/news/pokemon-go-monthly-earnings-have-plummeted-to-their-lowest-in-five-years)
+- [Niantic zaprzecza spadkowi przychodów – SI](https://www.si.com/esports/pokemon/niantic-denies-revenue-loss-after-remote-raid-pass-drama)
+- [Playtomic – opłata serwisowa](https://playerhelp.playtomic.com/hc/en-gb/articles/19831779272337-Service-Fee)
+- [Playtomic – model rozliczeń z klubami](https://helpmanager.playtomic.com/hc/en-gb/articles/50654517291537-Understanding-your-B2B-Commissions-how-they-re-calculated-invoiced-and-matched-to-your-payouts)
 - [Playtomic w USA – komunikat](https://padel-22.prowly.com/352241-playtomic-expands-in-to-key-padel-territories-in-the-united-states-with-strategic-partnership-with-10by20-fort-lauderdale-cube-padel-houston-i95-miami-and-padel39-austin)
