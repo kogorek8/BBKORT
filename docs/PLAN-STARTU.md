@@ -2,7 +2,7 @@
 
 Stan na 16 grudnia 2026. Dokument dla dwóch osób: Ty (teren, testy boisk, twarz projektu) i Twoja partnerka (social media i marketing).
 
-Czytaj po kolei. Części 1–8: stan, start, konkurencja, wyróżniki, social media, etapy, potrzeby, pytania. Część 9: codzienne użycie. Część 10: zarabianie.
+Czytaj po kolei. Części 1–8: stan, start, konkurencja, wyróżniki, social media, etapy, potrzeby, pytania. Część 9: codzienne użycie. Część 10: zarabianie. Część 11: zima i cały rok z aplikacją.
 
 ---
 
@@ -371,6 +371,61 @@ Pieniądze od graczy w pierwszym roku są więc symboliczne. Utrzymują projekt 
 
 ---
 
+## Część 11. Zima i cały rok z aplikacją
+
+### Problem
+Od listopada do marca boiska pod chmurką są puste. Jeśli aplikacja żyje tylko na boiskach, co roku traci ludzi na 4–5 miesięcy i wiosną zaczyna od zera. W Polsce zimowe ligi amatorskie istnieją (np. we Wrocławiu dwie ligi mają edycje zimowe, ale głównie piłkarskie), jednak w koszykówce są rozproszone i prowadzone przez pojedyncze kluby i stowarzyszenia, często na formularzach i w arkuszach.
+
+**Pomysł na zimę:** zima to nie przerwa, tylko **okres przygotowań**: liga w hali, testy zawodników, budowanie składów.
+
+### Sześć rozwiązań na zimę
+| # | Rozwiązanie | Jak działa | Co daje |
+|---|---|---|---|
+| 1 | **Zimowa Liga Halowa OG SPOT** | Koszykówka 3x3 w hali (wystarczy pół boiska i jeden kosz, więc wynajem jest tani). 8–12 drużyn, kolejka raz w tygodniu w jednej hali, 4–6 meczów jednego dnia. Grudzień–luty sezon zasadniczy, marzec finały. Zapisy, terminarz, wyniki, statystyki, tabela i MVP kolejki w aplikacji. Wpisowe pokrywa halę | Najważniejsze: cotygodniowy powód, żeby otwierać aplikację. Pierwsze pieniądze od drużyn |
+| 2 | **OG Combine – dzień testów** | Jak testy przed draftem NBA: rzuty z 5 pozycji, rzuty wolne, sprint, wyskok, tor z kozłowaniem. Wyniki przeliczane na paski skilli | Każdy gracz dostaje obiektywną kartę. Gotowe filmy. Sprzedaż drukowanych kart |
+| 3 | **Okno transferowe i draft** | Zimą drużyny budują składy: giełda zawodników, „szukam drużyny”, wieczór draftu na żywo przed sezonem | Nowi gracze trafiają do drużyn, drużyny rosną przed wiosną |
+| 4 | **Wyzwania tygodnia** | Zadanie do zrobienia gdziekolwiek, np. „100 rzutów wolnych”, z filmikiem do akceptacji. Ranking indywidualny i OG Coins. Tak działają comiesięczne wyzwania Stravy i Garmina, które utrzymują ludzi zimą | Aktywność niezależna od pogody i od drużyny |
+| 5 | **Otwarte gry w hali** | Organizator rezerwuje halę, ustala cenę za osobę, gracze zapisują się i płacą w aplikacji | Rozwiązuje zimowy problem „gdzie zagrać”. Prowizja od wpłat |
+| 6 | **Typer ligi** | Typowanie wyników Zimowej Ligi za darmowe punkty i odznaki. **Bez wpłat i bez nagród pieniężnych**, inaczej wchodzą przepisy o grach hazardowych | Kibice i rodziny też otwierają aplikację |
+
+### Inne sporty
+Aplikacja jest zbudowana tak, że dodanie sportu to dodanie: listy umiejętności, pozycji i rodzaju boiska. Zima to dobry moment na sporty halowe: **futsal, siatkówka, badminton, padel, tenis stołowy**.
+
+Zasada: **nowy sport tylko z partnerem na miejscu** (klub, hala, organizator ligi). Sport bez ludzi to kolejna pusta mapa. Kolejność proponuję ustalić po rozmowach: tam, gdzie pierwszy partner się zgodzi, tam dodajemy.
+
+### Rytm roku: żeby żyli z aplikacją jak z koszykówką
+| Okres | W aplikacji | Na żywo |
+|---|---|---|
+| **Listopad** | Zapisy do Zimowej Ligi, okno transferowe | Wieczór draftu |
+| **Grudzień – luty** | Zimowa Liga Halowa, wyzwania tygodnia, typer | OG Combine, kolejki ligi |
+| **Marzec** | Finały ligi halowej, start „Wiosennego Otwarcia” | Finały + otwarcie boisk tego samego weekendu |
+| **Kwiecień – maj** | Walka o teren, karty OG SPOT, „Gramy?” | Wizyty na boiskach |
+| **Czerwiec – sierpień** | Letnia Liga Boisk, dropy, turnieje 3x3 | Otwarte spotkania |
+| **Wrzesień – październik** | Finały Jesieni, Mistrz Roku | Finał roczny (zlot jak w szwedzkim Turfie) |
+
+### Rytm tygodnia i dnia
+- **Codziennie:** misja dnia, kto teraz gra, typer, obecność w kalendarzu drużyny.
+- **Co tydzień:** mecz ligi albo wyzwanie o boisko, wyzwanie tygodnia, drop.
+- **Co miesiąc:** drużyna i zawodnik miesiąca, ranking wyzwań.
+- **Co sezon:** finały, nagrody, nowe odznaki.
+
+### Co trzeba dobudować w aplikacji
+1. **Moduł ligi:** zapisy drużyn, terminarz kolejek, tabela ligi, play-offy, MVP kolejki. Najważniejszy.
+2. **Wyzwania tygodnia** z filmikiem i rankingiem.
+3. **OG Combine:** wpisywanie wyników testów i przeliczanie ich na paski skilli.
+4. **Hale** na mapie i płatne otwarte gry (wymaga płatności, patrz część 10).
+5. **Typer** ligi.
+
+### Realny plan na tę zimę
+Jest połowa grudnia, więc pełna liga w tym sezonie jest mało realna. Proponuję:
+- **Styczeń – luty 2027:** dwa wydarzenia próbne: jeden turniej halowy 3x3 i jeden OG Combine. Na nich zakładacie drużyny i karty zawodników.
+- **Marzec 2027:** start na boiskach zgodnie z częścią 5.
+- **Listopad 2027:** pierwsza pełna Zimowa Liga Halowa.
+
+Najlepiej zrobić ligę **razem z istniejącym organizatorem lub MOSiR-em**, który ma halę. Wy dajecie aplikację, tabelę, karty i treści; oni halę i doświadczenie.
+
+---
+
 ## Źródła
 - [Courts of the World – App Store](https://apps.apple.com/us/app/id388836156)
 - [InfiniteHoops – App Store](https://apps.apple.com/us/app/infinitehoops/id468962723)
@@ -399,4 +454,10 @@ Pieniądze od graczy w pierwszym roku są więc symboliczne. Utrzymują projekt 
 - [Niantic zaprzecza spadkowi przychodów – SI](https://www.si.com/esports/pokemon/niantic-denies-revenue-loss-after-remote-raid-pass-drama)
 - [Playtomic – opłata serwisowa](https://playerhelp.playtomic.com/hc/en-gb/articles/19831779272337-Service-Fee)
 - [Playtomic – model rozliczeń z klubami](https://helpmanager.playtomic.com/hc/en-gb/articles/50654517291537-Understanding-your-B2B-Commissions-how-they-re-calculated-invoiced-and-matched-to-your-payouts)
+- [Wrocławskie ligi zimowe – wroclaw.pl](https://www.wroclaw.pl/sport/wroclawskie-ligi-pilkarskie-pro-i-wrocbal)
+- [Liga Amatorska AZS 3x3 – AZS AWF Katowice](https://www.azs.awf.katowice.pl/wp-content/uploads/2025/09/25_lama_komunikat_organizacyjny_DZ.pdf)
+- [Regulamin amatorskiej ligi ZALK – Zgierz](https://miasto.zgierz.pl/sites/default/files/pliki/sport/zalk_regulamin.pdf)
+- [Strava – wyzwania](https://support.strava.com/hc/en-us/articles/216919177-Challenges)
+- [Strava – wyzwania z aktywnościami w hali, Zwift Insider](https://zwiftinsider.com/strava-challenges-2/)
+- [Garmin – comiesięczne odznaki](https://www.garmin.com/en-GB/blog/february-monthly-garmin-connect-badge-challenges/)
 - [Playtomic w USA – komunikat](https://padel-22.prowly.com/352241-playtomic-expands-in-to-key-padel-territories-in-the-united-states-with-strategic-partnership-with-10by20-fort-lauderdale-cube-padel-houston-i95-miami-and-padel39-austin)
