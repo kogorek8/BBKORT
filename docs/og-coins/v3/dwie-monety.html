@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>OG Coins – dwie monety</title>
+<style>
+body{margin:0;background:#0b0c10;color:#eef1f6;font-family:Inter,system-ui,sans-serif;padding:30px 34px 40px}
+h1{margin:0 0 6px;font-size:28px} p.lead{margin:0 0 24px;color:#8d97a8;font-size:14px;max-width:1000px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#14171f;border:1px solid #262d3b;border-radius:18px;padding:18px 20px}
+.card h2{margin:0 0 4px;font-size:18px}.card h2 b{color:#ff7a1a;margin-right:6px}
+.card p{margin:4px 0 0;font-size:13px;color:#c3cad6;line-height:1.45}
+.row{display:flex;gap:10px;align-items:flex-end;margin:12px 0 6px}
+.it{display:grid;justify-items:center;gap:4px;font-size:11px;color:#8d97a8;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;gap:8px;align-items:center;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#1d222d;border-radius:999px;padding:4px 10px 4px 5px;font-weight:800;font-size:14px}
+.chip.l{background:#f1f2f4;color:#14171f}
+</style></head><body>
+<h1>OG Coins – dwie monety, które łączą się do gry</h1>
+<p class="lead">Zarobione grą (pomarańczowe) i kupione (fioletowe). Do grania – rewanż, wpisowe, mecze – liczą się razem. Na nagrody i bony od sponsorów wydaje się tylko zarobione. Przy każdym projekcie: moneta zarobiona, kupiona, obie razem i małe wersje obok liczby.</p>
+<div class="grid" id="g"></div>
+<script>
+const F="'Inter','Arial Black',sans-serif";
+const E={a:'#ffb23f',b:'#ff6a00',c:'#c94a00',d:'#3a1500'}; // zarobione
+const K={a:'#b9a1ff',b:'#7b4dff',c:'#4b23c9',d:'#160a3a'}; // kupione
+let uid=0;const id=()=> 'i'+(uid++);
+const ogText=(x,y,s,fill,stroke,sw,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${F}" font-weight="900" font-style="italic" font-size="${s}" letter-spacing="-2" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>OG</text>`;
+const grad=(g,P,x2=0,y2=1)=>`<linearGradient id="${g}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${P.a}"/><stop offset="1" stop-color="${P.b}"/></linearGradient>`;
+const noTxt=x=>x.replace(/<text[^>]*>OG<\/text>/g,'');
+const halves=(cx,content)=>{const L=id(),R=id();return `<defs><clipPath id="${L}"><rect x="0" y="0" width="${cx}" height="220"/></clipPath><clipPath id="${R}"><rect x="${cx}" y="0" width="200" height="220"/></clipPath></defs><g clip-path="url(#${L})">${content(E)}</g><g clip-path="url(#${R})">${content(K)}</g>`};
+
+// 1. Środek boiska
+function court(P){const g=id();return `<defs>${grad(g,P,1,1)}</defs>
+ <circle cx="100" cy="108" r="86" fill="${P.d}"/><circle cx="100" cy="100" r="86" fill="${P.d}"/>
+ <circle cx="100" cy="100" r="80" fill="url(#${g})"/>
+ <line x1="100" y1="20" x2="100" y2="180" stroke="#fff" stroke-width="4"/>
+ <circle cx="100" cy="100" r="74" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+ <circle cx="100" cy="100" r="38" fill="${P.c}" stroke="#fff" stroke-width="4"/>`;}
+const courtFull=P=>court(P)+ogText(100,116,46,'#fff',P.d,8);
+const courtMix=()=>halves(100,court)+ogText(100,116,46,'#fff','#111',8);
+
+// 2. Piłka
+function ball(P){const g=id();return `<defs><radialGradient id="${g}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${P.a}"/><stop offset=".6" stop-color="${P.b}"/><stop offset="1" stop-color="${P.c}"/></radialGradient></defs>
+ <circle cx="100" cy="100" r="86" fill="#120a04"/><circle cx="100" cy="100" r="80" fill="url(#${g})"/>
+ <g transform="rotate(-22 100 100)" fill="none" stroke="#120a04" stroke-width="5" stroke-linecap="round">
+  <line x1="100" y1="20" x2="100" y2="180"/><line x1="20" y1="100" x2="180" y2="100"/>
+  <path d="M42 42 Q78 100 42 158"/><path d="M158 42 Q122 100 158 158"/></g>`;}
+const label=`<rect x="46" y="76" width="108" height="48" rx="24" fill="#111" stroke="#fff" stroke-width="4"/>${ogText(100,113,38,'#fff','none',0)}`;
+const ballFull=P=>ball(P)+label;
+const ballMix=()=>{const L=id(),R=id();return `<defs><clipPath id="${L}"><path d="M0 0H200L0 200Z"/></clipPath><clipPath id="${R}"><path d="M200 0V200H0Z"/></clipPath></defs><g clip-path="url(#${L})">${ball(E)}</g><g clip-path="url(#${R})">${ball(K)}</g>`+label;};
+
+// 3. Korona
+function crownCoin(P,crown=true,dx=0,dy=0){const g=id();
+ const cr=`M44 78 L40 28 L72 52 L100 14 L128 52 L160 28 L156 78 Z`;
+ return `<g transform="translate(${dx} ${dy})"><defs>${grad(g,P)}</defs>
+ ${crown?`<path d="${cr}" fill="${P.d}" stroke="${P.d}" stroke-width="14" stroke-linejoin="round"/>`:''}
+ <circle cx="100" cy="114" r="74" fill="${P.d}"/>
+ ${crown?`<path d="${cr}" fill="url(#${g})" stroke="url(#${g})" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="28" r="8" fill="${P.a}" stroke="${P.d}" stroke-width="4"/><circle cx="100" cy="14" r="8" fill="${P.a}" stroke="${P.d}" stroke-width="4"/><circle cx="160" cy="28" r="8" fill="${P.a}" stroke="${P.d}" stroke-width="4"/>`:''}
+ <circle cx="100" cy="114" r="66" fill="url(#${g})"/><circle cx="100" cy="114" r="50" fill="${P.d}"/>
+ ${ogText(100,131,44,'#fff','none',0)}</g>`;}
+const crownMix=()=>`<g transform="translate(100 100) scale(.82) translate(-100 -100)">${noTxt(crownCoin(K,false,34,26))}${crownCoin(E,true,-22,-4)}</g>`;
+
+// 4. Moneta + bilet
+function coin(P,dx=0,dy=0,s=1){const g=id();let teeth='';for(let i=0;i<36;i++){const a=i*10*Math.PI/180;teeth+=`<circle cx="${100+84*Math.cos(a)}" cy="${100+84*Math.sin(a)}" r="6" fill="${P.d}"/>`}
+ return `<g transform="translate(${dx} ${dy}) translate(100 100) scale(${s}) translate(-100 -100)"><defs>${grad(g,P,1,1)}</defs>${teeth}<circle cx="100" cy="100" r="84" fill="${P.d}"/><circle cx="100" cy="100" r="74" fill="url(#${g})"/>
+ <circle cx="100" cy="100" r="62" fill="none" stroke="${P.d}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>${ogText(100,120,62,'#fff',P.d,10)}</g>`;}
+function ticket(P,rot=0,dx=0,dy=0){const g=id(),m=id();return `<g transform="translate(${dx} ${dy}) rotate(${rot} 100 100)"><defs>${grad(g,P,1,1)}
+ <mask id="${m}"><rect width="200" height="200" fill="#fff"/><circle cx="12" cy="100" r="16" fill="#000"/><circle cx="188" cy="100" r="16" fill="#000"/></mask></defs>
+ <g mask="url(#${m})"><rect x="12" y="44" width="176" height="112" rx="14" fill="${P.d}"/><rect x="18" y="50" width="164" height="100" rx="10" fill="url(#${g})"/></g>
+ <line x1="136" y1="56" x2="136" y2="144" stroke="${P.d}" stroke-width="4" stroke-dasharray="6 6"/>
+ ${ogText(80,118,54,'#fff',P.d,9)}<text x="160" y="100" text-anchor="middle" font-family="${F}" font-weight="900" font-size="15" fill="${P.d}" transform="rotate(-90 160 100)" letter-spacing="2">PASS</text></g>`;}
+const ticketMix=()=>`<g transform="translate(100 100) scale(.86) translate(-100 -100)">${noTxt(ticket(K,-14,-8,-18))}${coin(E,26,26,.7)}</g>`;
+
+// 5. Graffiti
+function graff(fO,fG,sz=96){const gO=id(),gG=id();return `<defs>${grad(gO,fO)}${grad(gG,fG)}</defs>
+ <g font-family="${F}" font-weight="900" font-style="italic" font-size="${sz}" text-anchor="middle" letter-spacing="-6" stroke-linejoin="round" paint-order="stroke">
+ <text x="98" y="132" fill="#000" stroke="#000" stroke-width="28" transform="translate(6 7)">OG</text>
+ <text x="98" y="132" fill="#fff" stroke="#fff" stroke-width="28">OG</text>
+ <text x="98" y="132" stroke="#111" stroke-width="12"><tspan fill="url(#${gO})">O</tspan><tspan fill="url(#${gG})">G</tspan></text></g>
+ <path d="M62 134 v16 a7 7 0 0 0 14 0 v-16" fill="${fO.b}" stroke="#111" stroke-width="4"/>
+ <path d="M128 134 v26 a7 7 0 0 0 14 0 v-26" fill="${fG.b}" stroke="#111" stroke-width="4"/>
+ <path d="M168 36 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#fff"/><path d="M28 60 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#fff"/>`;}
+
+// 6. Heks 3D
+function hex(P,dx=0,dy=0,s=1){const g=id(),pts=r=>[...Array(6)].map((_,i)=>{const a=(60*i-90)*Math.PI/180;return `${100+r*Math.cos(a)},${100+r*Math.sin(a)}`}).join(' ');
+ return `<g transform="translate(${dx} ${dy}) translate(100 100) scale(${s}) translate(-100 -100)"><defs>${grad(g,P)}</defs>
+ <polygon points="${pts(86)}" transform="translate(0 12)" fill="${P.d}" stroke="${P.d}" stroke-width="8" stroke-linejoin="round"/>
+ <polygon points="${pts(86)}" fill="${P.c}" stroke="${P.d}" stroke-width="8" stroke-linejoin="round"/>
+ <polygon points="${pts(72)}" fill="url(#${g})"/><polygon points="${pts(72)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+ ${ogText(100,121,58,'#fff',P.d,10,'')}</g>`;}
+const hexMix=()=>`${noTxt(hex(K,22,-16,.78))}${hex(E,-18,14,.78)}`;
+
+const D=[
+ {n:'Środek boiska',t:'Moneta to środkowe koło boiska widziane z góry. Linia środkowa dzieli ją na pół: lewa połowa zarobiona, prawa kupiona – razem pełne boisko. Najbardziej „nasza”, nikt inny tego nie ma.',e:courtFull(E),k:courtFull(K),m:courtMix()},
+ {n:'Piłka',t:'Moneta jest piłką ze szwami, a OG siedzi na czarnej naszywce. Razem: piłka przecięta po skosie na dwa kolory. Od razu wiadomo, że to koszykówka.',e:ballFull(E),k:ballFull(K),m:ballMix()},
+ {n:'Korona króla',t:'Zarobiona moneta ma koronę – bo zdobywa się ją grą jak tytuł Króla Boiska. Kupiona jest bez korony. Razem: stosik z koroną na wierzchu. Korony nie da się kupić.',e:crownCoin(E),k:crownCoin(K,false,0,-14),m:crownMix()},
+ {n:'Moneta + bilet',t:'Zarobione to moneta z ząbkowanym rantem, kupione to bilet PASS. Różnią się kształtem, więc rozróżnisz je nawet bez kolorów. Razem: moneta na bilecie = „wejście do gry”.',e:coin(E),k:ticket(K),m:ticketMix()},
+ {n:'Graffiti OG',t:'Wielkie litery OG jak tag na ścianie boiska, z obrysem naklejki i zaciekami. Zarobione: całe pomarańczowe, kupione: całe fioletowe. Razem: O pomarańczowe + G fioletowe – dosłownie łączą się w OG.',e:graff(E,E),k:graff(K,K),m:graff(E,K)},
+ {n:'Heks 3D',t:'Gruby, sześciokątny żeton z wypukłym rantem – jak z gry, nie jak z banku. Razem: dwa żetony na sobie.',e:hex(E),k:hex(K),m:hexMix()},
+];
+const svg=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 200 200">${c}</svg>`;
+document.getElementById('g').innerHTML=D.map((d,i)=>`<div class="card"><h2><b>${i+1}.</b>${d.n}</h2>
+ <div class="row"><div class="it">${svg(d.e,150)}zarobione</div><div class="it">${svg(d.k,150)}kupione</div><div class="it">${svg(d.m,150)}razem do gry</div></div>
+ <div class="chips"><span class="chip">${svg(d.m,26)} 340 do gry</span><span class="chip">${svg(d.e,22)} 200</span><span class="chip">${svg(d.k,22)} 140</span><span class="chip l">${svg(d.e,20)} +5</span></div>
+ <p>${d.t}</p></div>`).join('');
+window.__D=D.map((d,i)=>[i+1,d.n,d.e,d.k,d.m]);
+</script></body></html>
