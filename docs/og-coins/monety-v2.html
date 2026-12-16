@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>OG Coins – stempel, seria 2</title>
+<style>
+  body { margin: 0; background: #0d0f14; color: #eef1f6; font-family: Inter, system-ui, sans-serif; padding: 28px 32px 36px; }
+  h1 { margin: 0 0 4px; font-size: 26px; } p.lead { margin: 0 0 22px; color: #8d97a8; font-size: 14px; max-width: 980px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: #151922; border: 1px solid #2c3444; border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+  .card h2 { margin: 0; font-size: 16px; } .card .no { color: #ff7a1a; margin-right: 6px; }
+  .card p { margin: 0; font-size: 12.5px; color: #c8cfdb; line-height: 1.4; }
+  .card p.insp { color: #8d97a8; font-style: italic; }
+  .sizes { display: flex; align-items: center; gap: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; color: #eef1f6; background: #1b202b; padding: 5px 10px; border-radius: 999px; }
+  .light { background: #f3f4f6; border-radius: 10px; padding: 8px 10px; display: inline-flex; gap: 6px; align-items: center; color: #1a1d24; font-weight: 800; font-size: 14px; }
+  .note { font-size: 11px; color: #8d97a8; }
+</style></head><body>
+<h1>OG Coins – stempel, seria 2</h1>
+<p class="lead">Ten sam układ co propozycja nr 6 (napis „OG SPOT • COINS” dookoła, OG w środku) w dziewięciu stylach. Duża moneta ma napis na obwodzie, w małym rozmiarze napis zamienia się w kropki, żeby nie robił się z niego szum. Przy każdej: obok liczby monet na ciemnym i jasnym tle.</p>
+<div class="grid" id="g"></div>
+<script>
+const FD = "'Inter Display','Inter','Arial Black',sans-serif";
+const RING = 'OG SPOT • COINS • OG SPOT • COINS •';
+// wspólny szkielet stempla: tło rantu, środek, napis na obwodzie (duża) albo kropki (mała)
+function stamp(p, small, o) {
+  const ring = small
+    ? `<circle cx="50" cy="50" r="36" fill="none" stroke="${o.text}" stroke-width="3.4" stroke-dasharray="0.1 9.42" stroke-linecap="round"/>`
+    : `<text font-family="${FD}" font-weight="900" font-size="${o.rs || 9}" fill="${o.text}" ${typeof o.textExtra === 'function' ? o.textExtra(p) : (o.textExtra || '')}><textPath href="#${p}c" textLength="216" lengthAdjust="spacing">${o.ringText || RING}</textPath></text>`;
+  return `<defs><path id="${p}c" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0"/>${o.defs ? o.defs(p) : ''}</defs>
+    ${o.outer(p)}${o.under ? o.under(p) : ''}${ring}${o.center(p)}${o.og(p, small)}${o.over ? o.over(p) : ''}`;
+}
+const og = (fill, extra = '', size = 24, y = 59) => `<text x="50" y="${y}" text-anchor="middle" font-family="${FD}" font-weight="900" font-size="${size}" font-style="italic" fill="${fill}" letter-spacing="-.5" ${extra}>OG</text>`;
+
+const COINS = [
+  { name: 'Street', insp: 'Inspiracja: naszywki i stemple marek streetwearowych – czerń i biel, zero ozdobników.',
+    desc: 'Czarno-biała. Najbardziej uniwersalna: pasuje do każdego motywu kolorystycznego aplikacji i do druku jednym kolorem.',
+    o: { text: '#f5f5f2', outer: () => `<circle cx="50" cy="50" r="48" fill="#0b0b0c" stroke="#f5f5f2" stroke-width="2"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="#f5f5f2"/>`, og: () => og('#0b0b0c') } },
+  { name: 'Chrom', insp: 'Inspiracja: chromowane logotypy Y2K i metalowe żetony.',
+    desc: 'Srebrny metal z mocnym połyskiem i czarnym środkiem. Wygląda „premium”, a nie jak złoto z kasyna.',
+    o: { text: '#16181d', defs: (p) => `<linearGradient id="${p}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".35" stop-color="#9aa3b2"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".7" stop-color="#7b8494"/><stop offset="1" stop-color="#d7dce4"/></linearGradient>`,
+         outer: (p) => `<circle cx="50" cy="50" r="48" fill="#3a3f49"/><circle cx="50" cy="50" r="45.5" fill="url(#${p}m)"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="#16181d"/>`, og: () => og('#e9edf3') } },
+  { name: 'Holo', insp: 'Inspiracja: holograficzne karty kolekcjonerskie (rzadkie karty w grach i albumach).',
+    desc: 'Tęczowy, holograficzny rant jak na rzadkiej karcie. Pasuje do kart zawodników – moneta i karta z jednej rodziny.',
+    o: { text: '#0d0f14', defs: (p) => `<linearGradient id="${p}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset=".25" stop-color="#ffe680"/><stop offset=".5" stop-color="#8ff0d8"/><stop offset=".75" stop-color="#8ab6ff"/><stop offset="1" stop-color="#d59cff"/></linearGradient>
+           <linearGradient id="${p}s" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
+         outer: (p) => `<circle cx="50" cy="50" r="48" fill="#0d0f14"/><circle cx="50" cy="50" r="45.5" fill="url(#${p}h)"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="#0d0f14"/>`, og: () => og('#ffffff'),
+         over: (p) => `<circle cx="50" cy="50" r="45.5" fill="url(#${p}s)" transform="rotate(-30 50 50)"/>` } },
+  { name: 'Pomarańcz boiska', insp: 'Inspiracja: kolor piłki i tartanowej nawierzchni.',
+    desc: 'Pomarańczowa, w kolorze obecnej aplikacji. Od razu kojarzy się z koszykówką, ale bez rysowania piłki – zostaje uniwersalna.',
+    o: { text: '#160a00', outer: () => `<circle cx="50" cy="50" r="48" fill="#160a00"/><circle cx="50" cy="50" r="45.5" fill="#ff7a1a"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="#160a00"/>`, og: () => og('#ff7a1a') } },
+  { name: 'Neon', insp: 'Inspiracja: neony na halach i nocnych boiskach, plakaty imprez sportowych.',
+    desc: 'Świecące linie na czarnym tle. Bardzo wyrazista na ciemnym ekranie, słabsza na jasnym i w druku.',
+    o: { text: '#5ef2ff', textExtra: (p) => `filter="url(#${p}f)"`, defs: (p) => `<filter id="${p}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
+         outer: (p) => `<circle cx="50" cy="50" r="48" fill="#07080c"/><circle cx="50" cy="50" r="45" fill="none" stroke="#ff3fb4" stroke-width="2" filter="url(#${p}f)"/>`,
+         center: (p) => `<circle cx="50" cy="50" r="26" fill="none" stroke="#ff3fb4" stroke-width="2" filter="url(#${p}f)"/>`,
+         og: (p) => og('#5ef2ff', `filter="url(#${p}f)"`) } },
+  { name: 'Varsity', insp: 'Inspiracja: naszywki na kurtkach uniwersyteckich drużyn (litery z podwójnym obrysem, przeszycia).',
+    desc: 'Kremowo-granatowa naszywka z obszyciem i literami z podwójnym konturem. Klasyczny, „szkolny” sport, dobrze wygląda wyszyta.',
+    o: { text: '#f3e6c8', outer: () => `<circle cx="50" cy="50" r="48" fill="#1b2a4a"/><circle cx="50" cy="50" r="45" fill="none" stroke="#f3e6c8" stroke-width="1.4" stroke-dasharray="2.2 2"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="#f3e6c8"/><circle cx="50" cy="50" r="23.5" fill="none" stroke="#8b1e2e" stroke-width="1.2" stroke-dasharray="2 1.8"/>`,
+         og: () => og('#8b1e2e', 'stroke="#1b2a4a" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round"', 25) } },
+  { name: 'Emaliowana przypinka', insp: 'Inspiracja: kolekcjonerskie przypinki (enamel pins) – płaskie kolory, gruby kontur, odbłysk.',
+    desc: 'Płaskie kolory w grubym obrysie i odblask w rogu. Wygląda jak przypinka, którą można też naprawdę zamówić jako nagrodę.',
+    o: { text: '#ffffff', outer: () => `<circle cx="50" cy="50" r="48" fill="#111"/><circle cx="50" cy="50" r="44.5" fill="#0fa37f"/>`,
+         center: () => `<circle cx="50" cy="50" r="27" fill="#111"/><circle cx="50" cy="50" r="24" fill="#ffd23f"/>`, og: () => og('#111', '', 23, 58.5),
+         over: () => `<path d="M24 26 a32 32 0 0 1 16 -12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>` } },
+  { name: 'Kontur', insp: 'Inspiracja: minimalistyczne logotypy rysowane jedną linią.',
+    desc: 'Same linie, bez wypełnienia. Przyjmuje kolor tekstu, więc działa na każdym tle i w każdym motywie aplikacji. Do druku i grawerunku.',
+    o: { text: 'currentColor', outer: () => `<circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="3"/>`, og: () => og('currentColor') } },
+  { name: 'Dwa kolory', insp: 'Inspiracja: logotypy sportowe dzielone po skosie (barwy klubowe).',
+    desc: 'Moneta przecięta po skosie na dwa kolory. Kolory mogą być barwami drużyny – każda drużyna ma swoją monetę w sklepie i na grafikach.',
+    o: { text: '#ffffff', defs: (p) => `<clipPath id="${p}k"><circle cx="50" cy="50" r="47"/></clipPath>`,
+         outer: (p) => `<g clip-path="url(#${p}k)"><rect width="100" height="100" fill="#0d0f14"/><path d="M0 100 L100 0 V100 Z" fill="#ff7a1a"/></g><circle cx="50" cy="50" r="47" fill="none" stroke="#ffffff" stroke-width="2"/>`,
+         center: () => `<circle cx="50" cy="50" r="26" fill="#ffffff"/>`, og: () => og('#0d0f14') } },
+];
+const coin = (c, i, size, small, color) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="color:${color || '#eef1f6'}">${stamp('c' + i + 's' + size + (color ? 'l' : ''), small, c.o)}</svg>`;
+document.getElementById('g').innerHTML = COINS.map((c, i) => `<div class="card">
+  <h2><span class="no">${i + 1}.</span>${c.name}</h2>
+  <div class="sizes">${coin(c, i, 128, false)}${coin(c, i, 56, false)}<span class="chip">${coin(c, i, 20, true)} 340</span></div>
+  <div class="sizes"><span class="light">${coin(c, i, 20, true, '#1a1d24')} 340 OG Coins</span><span class="light">${coin(c, i, 16, true, '#1a1d24')} +5</span><span class="note">mała wersja: kropki zamiast napisu</span></div>
+  <p>${c.desc}</p><p class="insp">${c.insp}</p></div>`).join('');
+window.__svgs = COINS.map((c, i) => [c.name, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${stamp('m' + i, false, c.o)}</svg>`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${stamp('s' + i, true, c.o)}</svg>`]);
+</script></body></html>
