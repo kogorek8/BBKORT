@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>OG Coins – Graffiti</title>
+<style>
+body{margin:0;background:#0b0c10;color:#eef1f6;font-family:Inter,system-ui,sans-serif;padding:30px 34px 40px}
+h1{margin:0 0 6px;font-size:28px} p.lead{margin:0 0 24px;color:#8d97a8;font-size:14px;max-width:1000px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#14171f;border:1px solid #262d3b;border-radius:18px;padding:18px 20px}
+.card.big{grid-column:1/-1}
+.card h2{margin:0 0 4px;font-size:18px}.card h2 b{color:#ff7a1a;margin-right:6px}
+.card p{margin:6px 0 0;font-size:13px;color:#c3cad6;line-height:1.45}
+.row{display:flex;gap:10px;align-items:flex-end;margin:10px 0 6px}
+.it{display:grid;justify-items:center;gap:4px;font-size:11px;color:#8d97a8;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#1d222d;border-radius:999px;padding:4px 10px 4px 5px;font-weight:800;font-size:14px}
+.chip.l{background:#f1f2f4;color:#14171f}
+</style></head><body>
+<h1>OG Coins – Graffiti, wariacje</h1>
+<p class="lead">Pomarańczowe = zarobione grą, fioletowe = kupione. Razem do gry: pomarańczowe O + fioletowe G. Na nagrody od sponsorów tylko zarobione.</p>
+<div class="grid" id="g"></div>
+<script>
+const F="'Inter','Arial Black',sans-serif";
+const E={a:'#ffd04a',b:'#ff6a00',c:'#c94a00',d:'#4a1a00'};
+const K={a:'#c7b2ff',b:'#7b4dff',c:'#4b23c9',d:'#1e0d4d'};
+let u=0;const id=()=>'q'+(u++);
+const XO=66,XG=136,Y=134,S=100;
+const L=(ch,x,attrs,dx=0,dy=0)=>`<text x="${x+dx}" y="${Y+dy}" text-anchor="middle" font-family="${F}" font-weight="900" font-style="italic" font-size="${S}" stroke-linejoin="round" paint-order="stroke" ${attrs}>${ch}</text>`;
+const both=(a,dx=0,dy=0)=>L('O',XO,a,dx,dy)+L('G',XG,a,dx,dy);
+const grad=(g,P)=>`<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.a}"/><stop offset="1" stop-color="${P.b}"/></linearGradient>`;
+const drip=(x,len,P)=>`<path d="M${x} ${Y-2} v${len} a7 7 0 0 0 14 0 v-${len}" fill="${P.b}" stroke="#111" stroke-width="4"/>`;
+const spark=(x,y,s=1,c='#fff')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -12 L3.5 -3.5 12 0 3.5 3.5 0 12 -3.5 3.5 -12 0 -3.5 -3.5Z" fill="${c}"/>`;
+const crown=(x,P)=>`<path transform="translate(${x-26} 18)" d="M2 30 L0 4 L14 16 L26 0 L38 16 L52 4 L50 30Z" fill="${P.a}" stroke="#111" stroke-width="4" stroke-linejoin="round"/>`;
+
+// wspólny szkielet: cień, biała obwódka naklejki, kontur, wypełnienie
+function tag(PO,PG,o={}){
+ const fO=o.fill?o.fill(PO):(()=>{const g=id();return [`url(#${g})`,grad(g,PO)]})();
+ const fG=o.fill?o.fill(PG):(()=>{const g=id();return [`url(#${g})`,grad(g,PG)]})();
+ const border=o.border||'#fff';
+ return `<defs>${fO[1]}${fG[1]}${o.defs||''}</defs>
+ ${o.back?o.back(PO,PG):''}
+ ${both(`fill="#000" stroke="#000" stroke-width="28"`,6,7)}
+ ${o.extrude?[...Array(o.extrude)].map((_,i)=>both(`fill="${border}" stroke="${border}" stroke-width="28"`,i+1,i+1)).join(''):''}
+ ${both(`fill="${border}" stroke="${border}" stroke-width="28"`)}
+ ${o.under?o.under(PO,PG):''}
+ ${o.extrude?[...Array(o.extrude)].map((_,i)=>L('O',XO,`fill="${PO.d}" stroke="${PO.d}" stroke-width="12"`,i+1,i+1)+L('G',XG,`fill="${PG.d}" stroke="${PG.d}" stroke-width="12"`,i+1,i+1)).join(''):''}
+ ${o.drips===false?'':drip(XO-12,o.long?28:18,PO)+drip(XG-6,o.long?40:28,PG)}
+ ${L('O',XO,`fill="${fO[0]}" stroke="#111" stroke-width="12" ${o.filt||''}`)}
+ ${L('G',XG,`fill="${fG[0]}" stroke="#111" stroke-width="12" ${o.filt||''}`)}
+ ${o.over?o.over(PO,PG):''}
+ ${o.sparks===false?'':spark(176,40)+spark(26,62,.7)}`;
+}
+const V=[
+ {n:'Klasyk',t:'Wersja, która Ci się spodobała: tłuste litery, biała obwódka naklejki, zacieki.',f:(a,b)=>tag(a,b)},
+ {n:'Chrom',t:'Litery jak polakierowane chromem: metaliczny gradient i białe błyski. Wygląda drożej, dobrze na nagrody.',f:(a,b)=>tag(a,b,{fill:P=>{const g=id();return [`url(#${g})`,`<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${P.a}"/><stop offset=".52" stop-color="${P.c}"/><stop offset=".56" stop-color="${P.d}"/><stop offset=".62" stop-color="${P.b}"/><stop offset="1" stop-color="#fff"/></linearGradient>`]},
+  over:()=>`<g fill="#fff" opacity=".9">${spark(44,82,.6)}${spark(120,74,.5)}${spark(150,118,.45)}</g>`})},
+ {n:'Blok 3D',t:'Litery wyciągnięte w głąb jak klasyczny „throw-up” na murze. Mocne, czytelne, widać je z daleka.',f:(a,b)=>tag(a,b,{extrude:10,drips:false})},
+ {n:'Korona',t:'Na zarobionym O siedzi korona Króla Boiska. Kupione G nigdy nie ma korony – korony nie da się kupić.',f:(a,b,m)=>tag(a,b,{over:(PO)=>m!=='k'?crown(XO,PO):''})},
+ {n:'Spray',t:'Poszarpane krawędzie, mgiełka i kropki farby, jakby świeżo psiknięte puszką. Najbardziej „uliczne”.',f:(a,b)=>{const fl=id(),r=()=>{let s=7;return()=>(s=(s*9301+49297)%233280)/233280};const R=r();
+  return tag(a,b,{defs:`<filter id="${fl}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="${fl}b"><feGaussianBlur stdDeviation="10"/></filter>`,filt:`filter="url(#${fl})"`,long:true,
+  back:(PO,PG)=>`<ellipse cx="66" cy="104" rx="60" ry="52" fill="${PO.b}" opacity=".45" filter="url(#${fl}b)"/><ellipse cx="140" cy="104" rx="56" ry="52" fill="${PG.b}" opacity=".45" filter="url(#${fl}b)"/>`+[...Array(40)].map(()=>{const x=10+R()*180,y=20+R()*170;return `<circle cx="${x}" cy="${y}" r="${.8+R()*2.2}" fill="${x<100?PO.b:PG.b}" opacity=".8"/>`}).join('')})}},
+ {n:'Na monecie',t:'Graffiti zamknięte w okrągłej czarnej monecie. Najczytelniejsze w małym rozmiarze, obok liczby monet.',f:(a,b)=>`<circle cx="100" cy="100" r="96" fill="#111"/><circle cx="100" cy="100" r="88" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><g transform="translate(100 104) scale(.8) translate(-104 -100)">${tag(a,b,{sparks:false})}</g>`},
+ {n:'Strzałki',t:'Lekki „wildstyle”: z liter wychodzą strzałki jak w prawdziwych tagach. Dynamiczne, ale nadal czytelne.',f:(a,b)=>tag(a,b,{drips:false,
+  under:(PO,PG)=>`<path d="M150 112 L182 84 L176 76 L196 70 L190 92 L184 86 L156 122Z" fill="${PG.b}" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M40 126 L14 150 L22 154 L4 166 L10 146 L16 150 L36 118Z" fill="${PO.b}" stroke="#111" stroke-width="5" stroke-linejoin="round"/>`,
+  back:(PO,PG)=>`<path d="M150 112 L182 84 L176 76 L196 70 L190 92 L184 86 L156 122Z" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><path d="M40 126 L14 150 L22 154 L4 166 L10 146 L16 150 L36 118Z" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>`})},
+ {n:'Komiks',t:'Wypełnienie kropkami jak w starych komiksach i na plakatach. Wyrazisty, pop-artowy charakter.',f:(a,b)=>tag(a,b,{fill:P=>{const p=id();return [`url(#${p})`,`<pattern id="${p}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="7" height="7" fill="${P.a}"/><circle cx="3.5" cy="3.5" r="2.2" fill="${P.b}"/></pattern>`]}})},
+];
+const svg=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 200 200" overflow="visible">${c}</svg>`;
+document.getElementById('g').innerHTML=V.map((v,i)=>{const e=v.f(E,E,'e'),k=v.f(K,K,'k'),m=v.f(E,K,'m');return `<div class="card">
+ <h2><b>${i+1}.</b>${v.n}</h2>
+ <div class="row"><div class="it">${svg(e,150)}zarobione</div><div class="it">${svg(k,150)}kupione</div><div class="it">${svg(m,150)}razem do gry</div></div>
+ <div class="chips"><span class="chip">${svg(m,28)} 340 do gry</span><span class="chip">${svg(e,24)} 200</span><span class="chip">${svg(k,24)} 140</span><span class="chip l">${svg(e,22)} +5</span></div>
+ <p>${v.t}</p></div>`}).join('');
+</script></body></html>
