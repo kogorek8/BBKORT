@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>OG SPOT – widżety</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0c10;color:#eef1f6;font-family:Inter,system-ui,sans-serif;padding:28px 30px 36px}
+h1{margin:0 0 6px;font-size:26px}p.lead{margin:0 0 22px;color:#8d97a8;font-size:14px;max-width:1100px}
+.phones{display:flex;gap:26px;align-items:flex-start}
+.ph{width:400px;border-radius:46px;padding:16px 15px 22px;border:3px solid #2a2f3a;position:relative;overflow:hidden}
+.home{background:radial-gradient(120% 70% at 20% 0%,#3b1d5e 0%,#14101f 55%,#090a0e 100%)}
+.lock{background:radial-gradient(120% 80% at 80% 10%,#5a2a00 0%,#1a0f08 50%,#08080a 100%)}
+.ttl{text-align:center;font-size:12px;color:#8d97a8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.sb{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:0 14px 12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.w{border-radius:22px;background:rgba(22,24,32,.82);backdrop-filter:blur(10px);padding:13px 14px;border:1px solid rgba(255,255,255,.07);position:relative}
+.s{height:170px}.m{grid-column:1/-1;height:170px}.l{grid-column:1/-1}
+.lbl{font-size:10.5px;color:#9aa3b2;text-transform:uppercase;letter-spacing:.07em;font-weight:700;display:flex;align-items:center;gap:6px}
+.big{font-size:38px;font-weight:900;letter-spacing:-1px;line-height:1}
+.mut{color:#9aa3b2;font-size:12px}
+.coin{width:22px;height:22px;flex:none}
+.bar{height:6px;border-radius:9px;background:#2a2f3a;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd04a,#ff6a00)}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.or{background:#ff6a00;color:#160800}.vi{background:#7b4dff;color:#fff}.rd{background:#ff3b3b;color:#fff}.gr{background:#1fbf75;color:#04140c}
+.av{display:flex}.av b{width:24px;height:24px;border-radius:50%;border:2px solid #161820;margin-left:-6px;display:grid;place-items:center;font-size:10px;color:#111;font-weight:900}
+.av b:first-child{margin-left:0}
+.row{display:flex;justify-content:space-between;align-items:center}
+.feed div{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.3}
+.feed div:first-of-type{border-top:0}
+.feed span.e{font-size:16px;width:20px;text-align:center}
+.clock{text-align:center;margin:10px 0 4px}.clock .d{font-size:15px;font-weight:600;color:#e9dccf}.clock .t{font-size:84px;font-weight:700;letter-spacing:-3px;line-height:1;color:#f6efe6}
+.lw{display:flex;gap:10px;justify-content:center;margin:8px 0 16px}
+.circ{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;text-align:center;font-size:10px;font-weight:700;line-height:1.1}
+.circ b{font-size:18px;display:block}
+.rect{width:160px;height:62px;border-radius:14px;background:rgba(255,255,255,.12);padding:8px 10px;font-size:12px;line-height:1.3}
+.la{border-radius:24px;background:rgba(15,15,18,.92);padding:14px 16px;margin-top:12px;border:1px solid rgba(255,255,255,.08)}
+.score{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.score .tm{text-align:center;font-weight:800;font-size:13px}.score .n{font-size:40px;font-weight:900;letter-spacing:-1px}
+.di{width:250px;height:40px;border-radius:24px;background:#000;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800;font-size:14px}
+.wallet{border-radius:18px;padding:16px;background:linear-gradient(135deg,#2b2f38,#0f1115 60%,#3a3f49);border:1px solid #4a505c;margin-top:12px;position:relative;overflow:hidden}
+.wallet:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%)}
+.qr{width:74px;height:74px;background:#fff;border-radius:8px;padding:6px}
+.note{font-size:12px;color:#9aa3b2;margin-top:10px;text-align:center}
+</style></head><body>
+<h1>OG SPOT – widżety i rzeczy „poza aplikacją”</h1>
+<p class="lead">Makiety: ekran główny z widżetami, ekran blokady z wynikiem meczu na żywo i karta zawodnika w Portfelu telefonu. Dane przykładowe.</p>
+<div class="phones">
+
+<div><div class="ttl">Ekran główny – widżety</div>
+<div class="ph home"><div class="sb"><span>19:42</span><span>●●● 5G 82%</span></div>
+<div class="g">
+ <div class="w s"><div class="lbl"><svg class="coin" viewBox="0 0 40 40"><defs><linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd04a"/><stop offset=".55" stop-color="#c94a00"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#ch)" stroke="#111" stroke-width="3"/><text x="20" y="26" text-anchor="middle" font-weight="900" font-style="italic" font-size="15" fill="#111" font-family="Inter">OG</text></svg>Mój profil</div>
+  <div style="margin-top:10px" class="big">340</div><div class="mut">OG Coins · 🔥 seria 5 dni</div>
+  <div style="margin-top:12px" class="row mut"><span>LVL 7</span><span>80/120</span></div><div class="bar" style="margin-top:5px"><i style="width:66%"></i></div></div>
+ <div class="w s" style="background:linear-gradient(160deg,rgba(255,106,0,.35),rgba(22,24,32,.9) 60%)"><div class="lbl">👑 Twoje boisko</div>
+  <div style="font-weight:900;font-size:19px;margin-top:10px;line-height:1.15">Bulwary nad Wisłokiem</div>
+  <div class="mut" style="margin-top:4px">Król: <b style="color:#fff">BRB</b> · od 12 dni</div>
+  <div style="margin-top:14px"><span class="pill rd">⚔️ wyzwanie · 31 h</span></div></div>
+ <div class="w m"><div class="row"><div class="lbl">🏀 Następna gra</div><span class="mut">☀️ 14° · sucho</span></div>
+  <div style="font-size:22px;font-weight:900;margin-top:8px">Dziś 20:00 · Bulwary</div>
+  <div class="mut">„Luźne 3 na 3, każdy mile widziany” · organizuje Szymon</div>
+  <div class="row" style="margin-top:14px"><div class="av"><b style="background:#ffb23f">SZ</b><b style="background:#8ff0d8">MA</b><b style="background:#b9a1ff">PA</b><b style="background:#ff9ad5">KU</b><b style="background:#fff">TY</b></div>
+  <span class="pill or">5/6 – brakuje 1 osoby</span></div></div>
+ <div class="w l feed"><div class="row" style="margin-bottom:6px"><div class="lbl">📣 Co słychać w OG SPOT</div><span class="mut">Rzeszów</span></div>
+  <div><span class="e">🎁</span><span><b>Drop dziś o 18:00</b> na Lisiej Górze – kod ukryty na boisku</span></div>
+  <div><span class="e">★</span><span>Nowe boisko z oceną <b>OG SPOT #004</b>: Baranówka (82/100)</span></div>
+  <div><span class="e">📈</span><span>Jesteś <b>#3</b> w rankingu rzucających · +2 od wczoraj</span></div>
+  <div><span class="e">🤝</span><span>3 otwarte gry w promieniu 2 km</span></div>
+  <div><span class="e">❄️</span><span>Sezon Zimowy: zostało <b>72 dni</b></span></div></div>
+</div></div></div>
+
+<div><div class="ttl">Ekran blokady – na żywo</div>
+<div class="ph lock"><div class="di"><span style="color:#ff7a1a">BRB 14</span><span style="font-size:11px;color:#9aa3b2">LIVE 6:12</span><span style="color:#b9a1ff">12 NMH</span></div>
+ <div class="clock"><div class="d">czwartek, 18 grudnia</div><div class="t">19:42</div></div>
+ <div class="lw"><div class="circ"><div>🔥<b>5</b>dni</div></div><div class="rect"><b>🏀 Gra 20:00</b><br>Bulwary · 5/6<br><span style="color:#ffb23f">brakuje 1 osoby</span></div><div class="circ"><div>⚔️<b>31h</b>na odp.</div></div></div>
+ <div class="la"><div class="row"><div class="lbl">🏀 Mecz na żywo · Bulwary</div><span class="pill rd">LIVE</span></div>
+  <div class="score"><div class="tm"><div class="n" style="color:#ff7a1a">14</div>Baranówka<br>Ballers</div><div class="mut" style="text-align:center">do 21<br>6:12</div><div class="tm"><div class="n" style="color:#b9a1ff">12</div>Nowe Miasto<br>Hoopers</div></div>
+  <div class="mut" style="margin-top:8px;text-align:center">Wynik wpisuje sędzia albo kapitan · stawką jest boisko 👑</div></div>
+ <div class="la" style="display:flex;gap:12px;align-items:center"><span style="font-size:26px">🎁</span><div><b>Drop na Lisiej Górze!</b><div class="mut">Jesteś 600 m od boiska · zostały 3 kody</div></div></div>
+</div></div>
+
+<div><div class="ttl">Portfel telefonu – karta zawodnika</div>
+<div class="ph" style="background:#0d0e12"><div class="sb"><span>19:42</span><span>Portfel</span></div>
+ <div class="wallet"><div class="row" style="position:relative;z-index:1"><b style="font-style:italic;font-size:20px">OG SPOT</b><span class="pill" style="background:#e9edf3;color:#111">CHROM · 86 OVR</span></div>
+  <div style="position:relative;z-index:1;margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end">
+   <div><div class="mut">ZAWODNIK</div><div style="font-size:24px;font-weight:900">SZYMON „SZYMI”</div><div class="mut" style="margin-top:6px">Baranówka Ballers · #7 · rozgrywający</div>
+   <div style="display:flex;gap:14px;margin-top:12px;font-size:12px"><span><b style="font-size:16px">340</b><br><span class="mut">OG Coins</span></span><span><b style="font-size:16px">2</b><br><span class="mut">boiska 👑</span></span><span><b style="font-size:16px">LVL 7</b><br><span class="mut">poziom</span></span></div></div>
+   <svg class="qr" viewBox="0 0 21 21"><path fill="#111" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h2v2H9zM9 3h3v2H9zM8 6h2v3H8zM11 8h3v2h-3zM15 9h2v2h-2zM18 8h3v2h-3zM9 11h2v3H9zM12 12h2v2h-2zM16 12h2v3h-2zM19 13h2v2h-2zM9 16h3v2H9zM13 15h2v3h-2zM16 17h5v2h-5zM9 19h2v2H9zM13 19h2v2h-2z"/></svg></div></div>
+ <div class="note">Pokazujesz QR przy zapisie na turniej, w hali albo u partnera po nagrodę. Karta aktualizuje się sama, gdy rosną punkty.</div>
+ <div class="w" style="margin-top:16px"><div class="lbl">📅 Kalendarz telefonu</div>
+  <div style="margin-top:8px;font-size:13px;line-height:1.5"><b>Czw 20:00</b> Gra · Bulwary (5/6)<br><b>Sob 12:00</b> Mecz o boisko vs NMH ⚔️<br><b>Nd 10:00</b> Trening drużyny BRB</div>
+  <div class="mut" style="margin-top:8px">Gry, mecze i treningi same wpadają do kalendarza – i do jego widżetu.</div></div>
+</div></div>
+</div></body></html>
